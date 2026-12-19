@@ -1,0 +1,44 @@
+[
+  {
+    "tipo": "web",
+    "titulo": "Despacho jurídico Mtra. Liliana Carmona",
+    "cliente": "Liliana Carmona · Abogada",
+    "descripcion": "Página para un despacho en CDMX y Edo. de México: servicios por área, guía para clientes, agenda por WhatsApp y diseño negro con dorado.",
+    "escritorio": "trabajos/firmacarmona-escritorio.webp",
+    "movil": "trabajos/firmacarmona-movil.webp",
+    "link": "https://firmacarmona.pages.dev"
+  },
+  {
+    "tipo": "nfc",
+    "titulo": "Mi tarjeta NFC",
+    "cliente": "Para mí",
+    "descripcion": "Acabado plateado, NFC y QR que abre mi WhatsApp. La misma idea que ofrezco: acercas el cel y ya tienes mi contacto.",
+    "frente": "trabajos/tarjeta-jlv-frente.webp",
+    "reverso": "trabajos/tarjeta-jlv-reverso.webp",
+    "redondeo": true
+  },
+  {
+    "tipo": "nfc",
+    "titulo": "Tarjeta NFC · Diseño negro y oro",
+    "cliente": "Liliana Carmona · Abogada",
+    "descripcion": "Monograma LC en dorado, áreas de práctica con íconos y QR al sitio del despacho.",
+    "frente": "trabajos/tarjeta-lc1-frente.webp",
+    "reverso": "trabajos/tarjeta-lc1-reverso.webp"
+  },
+  {
+    "tipo": "nfc",
+    "titulo": "Tarjeta NFC · Diseño clásico blanco",
+    "cliente": "Liliana Carmona · Abogada",
+    "descripcion": "Versión limpia en blanco con tipografía clásica, datos de contacto y QR con el monograma.",
+    "frente": "trabajos/tarjeta-lc2-frente.webp",
+    "reverso": "trabajos/tarjeta-lc2-reverso.webp"
+  },
+  {
+    "tipo": "nfc",
+    "titulo": "Tarjeta NFC · Diseño azul marino",
+    "cliente": "Liliana Carmona · Abogada",
+    "descripcion": "Franja azul marino con el QR al frente y reverso con el lema del despacho.",
+    "frente": "trabajos/tarjeta-lc3-frente.webp",
+    "reverso": "trabajos/tarjeta-lc3-reverso.webp"
+  }
+]
