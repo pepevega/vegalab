@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VEGIXEL · Tecnología que conecta ideas — José Luis Vega</title>
+<title>NUVETH · From nothing, into something — José Luis Vega</title>
 <meta name="description" content="Tarjetas NFC de presentación con tu diseño, páginas web, aplicaciones e impresión 3D. De la idea a tu mano.">
-<meta property="og:title" content="VEGIXEL · Tecnología que conecta ideas">
+<meta property="og:title" content="NUVETH · From nothing, into something">
 <meta property="og:description" content="Tarjetas NFC, páginas web, aplicaciones e impresión 3D. Tú lo imaginas, yo lo hago real.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,9 +35,13 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
   .logo{letter-spacing:.04em!important;font-size:24px!important}
-  .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+  .brand{text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+  .brandtxt{display:flex;flex-direction:column}
+  .mark{width:42px;height:42px;background:var(--ink);border-radius:11px;display:grid;place-items:center;flex:none}
+  .mark svg{width:28px;height:28px}
   .slogan{font:700 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#555;margin-top:4px}
-  @media(max-width:420px){.slogan{font-size:10px;letter-spacing:.04em}.logo{font-size:21px!important}}
+  .slogan{white-space:nowrap}
+  @media(max-width:420px){.slogan{font-size:9px;letter-spacing:.03em}.logo{font-size:21px!important}.mark{width:36px;height:36px}.mark svg{width:24px;height:24px}.brand{gap:8px}}
   .logo b{display:inline-block;background:var(--ink);color:var(--paper);padding:0 4px;margin:0 1px;border-radius:4px;font-weight:700}
   .logo span{display:inline-block;width:8px;height:8px;background:var(--ink);margin-left:4px}
   nav ul{display:flex;gap:6px;list-style:none}
@@ -179,7 +183,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="brand" aria-label="VEGIXEL, tecnología que conecta ideas"><span class="logo">VEGI<b>X</b>EL<span></span></span><small class="slogan">Tecnología que conecta ideas</small></a>
+    <a href="#" class="brand" aria-label="NUVETH, from nothing, into something"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 70V27l48 46V30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="80" r="8" fill="#111" stroke="#fff" stroke-width="5"/><circle cx="74" cy="20" r="10" fill="#fff"/></svg></span><span class="brandtxt"><span class="logo">NUVETH</span><small class="slogan">From nothing, into something</small></span></a>
     <ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
@@ -334,7 +338,7 @@
 </section>
 
 <footer>
-  <div class="wrap"><span>© 2026 VEGIXEL · Tecnología que conecta ideas</span><span>Tarjetas NFC · Páginas web · Aplicaciones · Impresión 3D</span></div>
+  <div class="wrap"><span>© 2026 NUVETH · From nothing, into something</span><span>Tarjetas NFC · Páginas web · Aplicaciones · Impresión 3D</span></div>
 </footer>
 
 <script>
