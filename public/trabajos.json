@@ -1,6 +1,15 @@
 [
   {
     "tipo": "web",
+    "titulo": "Iglesia Roca Firme a las Naciones",
+    "cliente": "Iglesia cristiana · Iztapalapa, CDMX",
+    "descripcion": "Página para una iglesia: videos de su canal, la Biblia en audio organizada por libros, calendario de eventos con invitación por WhatsApp y Google Calendar, galería por evento, publicaciones de Facebook, música en Spotify y mapa para visitarlos.",
+    "escritorio": "trabajos/rocafirme-escritorio.webp",
+    "movil": "trabajos/rocafirme-movil.webp",
+    "link": "https://rocafirmealasnaciones.pages.dev"
+  },
+  {
+    "tipo": "web",
     "titulo": "Despacho jurídico Mtra. Liliana Carmona",
     "cliente": "Liliana Carmona · Abogada",
     "descripcion": "Página para un despacho en CDMX y Edo. de México: servicios por área, guía para clientes, agenda por WhatsApp y diseño negro con dorado.",
