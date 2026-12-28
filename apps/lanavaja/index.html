@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Navaja · Barbería</title>
+<meta name="description" content="App demo de barbería: agenda tu cita y junta sellos de lealtad. Hecha por NUVETH.">
+<meta name="theme-color" content="#14171f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La Navaja">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#14171f;--ink2:#232838;--paper:#f6f1e7;--card:#fff;--red:#d7263d;--blue:#2457c5;--gold:#d9a441;--muted:#7b7468;--line:#ebe3d4;--ok:#1f9d55;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:700 15px/1.4 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0}
+.app{max-width:480px;margin:0 auto;padding-bottom:calc(86px + var(--sb))}
+.view{display:none;animation:in .25s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad{padding:18px 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(14px + var(--st)) 20px 10px}
+.top h1{font-size:27px}.top p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:calc(18px + var(--st)) 20px 24px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.pole{position:absolute;right:22px;top:calc(70px + var(--st));width:18px;height:120px;border-radius:9px;background:repeating-linear-gradient(-45deg,#fff 0 8px,var(--red) 8px 16px,#fff 16px 24px,var(--blue) 24px 32px);background-size:100% 45px;animation:pole 2.4s linear infinite;box-shadow:0 0 0 4px var(--ink2),0 0 0 6px #3a4054;opacity:.9}
+@keyframes pole{to{background-position:0 45px}}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center}
+.brand b{display:block;font:700 21px Fredoka;letter-spacing:.02em}.brand span{font-size:11.5px;color:#aab0c2;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:31px;line-height:1.06;margin-top:22px;max-width:78%}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#aab0c2;margin:8px 0 16px;max-width:78%}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font:700 16px Fredoka;padding:12px 20px;border-radius:99px;box-shadow:0 8px 20px rgba(215,38,61,.35)}
+.cta.alt{background:var(--ink)}
+.cta:disabled{opacity:.45;box-shadow:none}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 10px}
+.sec h2{font-size:19px}.sec button{color:var(--red);font-size:13.5px}
+.box{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
+/* mini loyalty */
+.mini{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1c2130,#2b3247);color:#fff;border-radius:20px;padding:14px 16px;width:100%;text-align:left;margin-top:-8px}
+.mini .ring{width:56px;height:56px;flex:none}
+.mini b{font:700 17px Fredoka;display:block}.mini small{color:#aab0c2}
+.appt{display:flex;gap:12px;align-items:center}
+.appt .d{width:56px;flex:none;text-align:center;border-radius:14px;background:var(--paper);padding:6px 0}
+.appt .d b{display:block;font:700 22px Fredoka;line-height:1}.appt .d span{font-size:11px;color:var(--muted);text-transform:uppercase}
+.appt .tx{flex:1}.appt .tx b{font:600 16px Fredoka;display:block}.appt small{color:var(--muted)}
+.srow{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.srow::-webkit-scrollbar{display:none}
+.promo{flex:none;width:72%;border-radius:20px;padding:15px;color:#fff;min-height:104px;position:relative;overflow:hidden}
+.promo b{font:700 19px/1.1 Fredoka;display:block;max-width:75%}.promo span{display:block;font-size:12.5px;opacity:.9;margin-top:6px;max-width:72%}
+.promo i{position:absolute;right:12px;bottom:6px;font-size:48px;font-style:normal}
+/* booking */
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps i{flex:1;height:5px;border-radius:3px;background:#e2d9c8}.steps i.on{background:var(--ink)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 0 var(--line);border:2.5px solid transparent;transition:border-color .15s}
+.opt.on{border-color:var(--ink)}
+.opt .ic{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;font-size:24px;flex:none}
+.opt .tx{flex:1}.opt b{font:600 16px Fredoka;display:block}.opt small{color:var(--muted)}
+.opt .pr{font:700 16px Fredoka}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Fredoka;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:62px;text-align:center;background:#fff;border-radius:16px;padding:9px 0;box-shadow:0 2px 0 var(--line);border:2.5px solid transparent}
+.day span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase}.day b{display:block;font:700 22px Fredoka;line-height:1.1}
+.day.on{background:var(--ink);color:#fff}.day.on span{color:#aab0c2}
+.day.off{opacity:.4;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.slot{background:#fff;border-radius:12px;padding:10px 0;text-align:center;font:600 14.5px Fredoka;box-shadow:0 2px 0 var(--line)}
+.slot.on{background:var(--red);color:#fff}
+.slot.taken{background:transparent;color:#c2b9a9;text-decoration:line-through;box-shadow:none;pointer-events:none}
+label.lb{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px;letter-spacing:.04em}
+.in{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:700 15px Nunito;background:#fffdf8;color:var(--ink);outline:0}
+.in:focus{border-color:var(--ink)}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1.5px dashed var(--line)}.sum div:last-child{border:0}
+.sum span{color:var(--muted)}
+.navb{display:flex;gap:10px;margin-top:16px}.navb .cta{flex:1;justify-content:center}
+.back{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line);flex:0 0 auto!important;padding:12px 18px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:84px;height:84px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:8px auto 12px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3)}}
+.wa{width:100%;margin-top:14px;background:#1f9d55;color:#fff;font:700 17px Fredoka;padding:14px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(31,157,85,.3)}
+.lnk{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 2px 0 var(--line);text-align:center}
+/* loyalty card */
+.lcard{border-radius:24px;padding:18px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#36405c,transparent 60%),linear-gradient(150deg,#1a1f2c,#0f1218);position:relative;overflow:hidden;box-shadow:0 16px 30px rgba(20,23,31,.3)}
+.lcard:before{content:"";position:absolute;left:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;border:16px solid rgba(217,164,65,.12)}
+.lcard .hd{display:flex;align-items:center;justify-content:space-between}
+.lcard .hd b{font:700 18px Fredoka;letter-spacing:.04em}.lcard .hd span{font-size:11px;color:var(--gold);letter-spacing:.12em}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 4px 16px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2.5px dashed #4a5370;display:grid;place-items:center;font:700 13px Fredoka;color:#5d6788;position:relative}
+.stamp.on{border:0;background:var(--gold);color:var(--ink);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.stamp.gift{border-color:var(--gold);color:var(--gold)}
+.stamp.gift.on{background:var(--red);color:#fff}
+.lcard .ft{display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#aab0c2}
+.lcard .ft b{color:#fff;font:700 15px Fredoka;display:block}
+.qrbox{background:#fff;border-radius:20px;padding:16px;text-align:center;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.qrbox #qr{width:170px;height:170px;margin:8px auto}
+.qrbox #qr svg{width:100%;height:100%}
+.qrbox small{color:var(--muted);display:block}
+.reward{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1.5px dashed var(--line)}.reward:last-child{border:0}
+.reward .ic{width:42px;height:42px;border-radius:12px;background:var(--paper);display:grid;place-items:center;font-size:22px;flex:none}
+.reward .tx{flex:1}.reward b{font:600 15px Fredoka;display:block}.reward small{color:var(--muted)}
+.reward .st{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--paper);color:var(--muted)}
+.reward .st.ok{background:#e3f6ea;color:var(--ok)}
+.demo-btn{display:block;width:100%;margin-top:12px;padding:11px;border-radius:14px;border:2px dashed #c9bfae;color:var(--muted);font-size:13.5px}
+.banner{background:linear-gradient(135deg,var(--red),#ff5c6f);color:#fff;border-radius:18px;padding:14px 16px;margin-top:14px;display:flex;align-items:center;gap:12px}
+.banner b{font:700 17px Fredoka;display:block}.banner .cta{background:#fff;color:var(--red);padding:9px 14px;font-size:14px;box-shadow:none;margin-left:auto;flex:none}
+/* info */
+.hrs div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1.5px dashed var(--line)}.hrs div:last-child{border:0}.hrs .today{color:var(--red)}
+.team{display:flex;gap:12px}
+.team .m{flex:1;background:#fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.team .m .av{margin:0 auto 8px;width:54px;height:54px}
+.team b{font:600 15px Fredoka;display:block}.team small{color:var(--muted);font-size:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acts a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 2px 0 var(--line)}
+.made{display:block;text-align:center;margin:22px 0 4px;color:var(--muted);font-size:12.5px;text-decoration:none}.made b{color:var(--ink);letter-spacing:.06em}
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);padding:8px 10px calc(8px + var(--sb))}
+.tabs .in2{max-width:480px;margin:0 auto;display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:#a49c8f}
+.tab svg{width:25px;height:25px}.tab.on{color:var(--ink)}
+.tab.mid .bub{width:50px;height:50px;border-radius:17px;background:var(--red);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 16px rgba(215,38,61,.35);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(98px + var(--sb));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;z-index:40;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.install{margin:14px 0 0;background:#fff;border-radius:18px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
+.install.on{display:flex}
+.install .ic{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+.install b{display:block;font:600 15px Fredoka}.install small{color:var(--muted);font-size:12.5px;display:block;line-height:1.3}
+.install .go{margin-left:auto;background:var(--red);color:#fff;padding:8px 14px;border-radius:99px;font-size:13.5px;flex:none}
+.install .x{color:#b8ae9e;font-size:20px;flex:none}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:#fff;border-radius:18px;padding:12px;box-shadow:0 2px 0 var(--line)}
+.prod .em{height:78px;border-radius:14px;background:var(--paper);display:grid;place-items:center;font-size:40px}
+.prod b{display:block;font:600 15px/1.2 Fredoka;margin-top:8px}.prod small{color:var(--muted);font-size:12px;display:block;line-height:1.3;margin-top:2px}
+.prod .pr{display:block;font:700 16px Fredoka;margin-top:6px}
+.pchips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 12px;padding:0 20px 2px;scrollbar-width:none}.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none;padding:8px 14px;border-radius:99px;background:#fff;font-size:14px;box-shadow:0 2px 0 var(--line)}.pchip.on{background:var(--ink);color:#fff}
+.hint{display:flex;gap:8px;align-items:center;background:#fff8e6;border:1.5px dashed var(--gold);border-radius:14px;padding:10px 12px;font-size:13px;color:#6b5a2e;margin-bottom:12px}
+.hprod{flex:none;width:44%}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- INICIO -->
+<section class="view on" id="v-inicio">
+  <div class="hero">
+    <div class="pole"></div>
+    <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14171f" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></div><div><b>La Navaja</b><span>Barbería · Demo</span></div></div>
+    <h1>Tu corte,<br><em>sin esperar</em></h1>
+    <p>Aparta tu lugar en segundos y junta sellos: tu 8º corte va por la casa.</p>
+    <button class="cta" data-go="agendar">Agendar cita →</button>
+  </div>
+  <div class="pad" style="padding-top:22px">
+    <button class="mini" data-go="lealtad"><svg class="ring" id="miniRing" viewBox="0 0 56 56"></svg><div><b id="miniTx">0 de 7 sellos</b><small id="miniSub">Te faltan 7 para tu corte gratis</small></div><span style="margin-left:auto;font-size:20px;color:#aab0c2">›</span></button>
+    <div id="nextAppt"></div>
+    <div class="install" id="install"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></div><div><b>Instala la app</b><small id="installTx">Agenda más rápido desde tu inicio</small></div><button class="go" id="installGo">Instalar</button><button class="x" id="installX" aria-label="Cerrar">×</button></div>
+    <div class="sec"><h2>Promos</h2></div>
+    <div class="srow">
+      <div class="promo" style="background:linear-gradient(135deg,#d7263d,#ff5c6f)"><b>Martes de barba</b><span>Corte + barba por $230 todo el martes</span><i>🧔</i></div>
+      <div class="promo" style="background:linear-gradient(135deg,#2457c5,#5a86e6)"><b>Trae a un amigo</b><span>Los dos ganan un sello extra</span><i>🤝</i></div>
+      <div class="promo" style="background:linear-gradient(135deg,#14171f,#3a4258)"><b>Niños $140</b><span>De lunes a jueves</span><i>✂️</i></div>
+    </div>
+    <div class="sec"><h2>Servicios</h2><button data-go="agendar">Agendar</button></div>
+    <div id="svcHome"></div>
+    <div class="sec"><h2>Productos</h2><button data-go="productos">Ver todos</button></div>
+    <div class="srow" id="prodHome"></div>
+    <a class="made" href="https://nuveth.pages.dev" target="_blank" rel="noopener">App demo hecha por <b>NUVETH</b></a>
+  </div>
+</section>
+
+<!-- AGENDAR -->
+<section class="view" id="v-agendar">
+  <div class="top"><h1 id="bkTitle">¿Qué te hacemos?</h1><p id="bkSub">Paso 1 de 4 · Elige tu servicio</p><div class="steps" id="steps"><i></i><i></i><i></i><i></i></div></div>
+  <div class="pad" style="padding-top:8px" id="bk"></div>
+</section>
+
+<!-- LEALTAD -->
+<section class="view" id="v-lealtad">
+  <div class="top"><h1>Mi tarjeta</h1><p>Un sello por cada visita. ¡El 8º corte es gratis!</p></div>
+  <div class="pad" style="padding-top:6px">
+    <div class="lcard">
+      <div class="hd"><b>LA NAVAJA</b><span>CLUB DE LEALTAD</span></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="ft"><div><span id="memberName">Socio</span><b id="memberId">#0000</b></div><div style="text-align:right"><span>Visitas totales</span><b id="visits">0</b></div></div>
+    </div>
+    <div id="rewardBanner"></div>
+    <div class="qrbox"><b class="f" style="font-size:17px">Muestra este código al pagar</b><div id="qr"></div><small>Tu barbero lo escanea y te pone el sello</small>
+      <button class="demo-btn" id="simBtn">Demo: simular visita (+1 sello)</button></div>
+    <div class="sec"><h2>Premios</h2></div>
+    <div class="box" id="rewards"></div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="view" id="v-productos">
+  <div class="top"><h1>Productos</h1><p>Lo que usamos y recomendamos · disponibles en la barbería</p></div>
+  <div class="pad" style="padding-top:6px">
+    <div class="hint"><span>💈 Pregunta por ellos en tu próxima visita. Con 3 sellos tienes <b>20% de descuento</b>.</span></div>
+    <div class="pchips" id="pcats"></div>
+    <div class="prods" id="prods"></div>
+    <a class="made" href="https://nuveth.pages.dev" target="_blank" rel="noopener">App demo hecha por <b>NUVETH</b></a>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="view" id="v-info">
+  <div class="top"><h1>La barbería</h1><p>Av. Revolución 456, Col. Centro · dirección de ejemplo</p></div>
+  <div class="pad" style="padding-top:6px">
+    <div class="sec" style="margin-top:4px"><h2>El equipo</h2></div>
+    <div class="team" id="team"></div>
+    <button class="opt" data-go="productos" style="margin-top:14px"><div class="ic">🧴</div><div class="tx"><b>Nuestros productos</b><small>Ceras, aceites y más, con precios</small></div><span style="font-size:20px;color:var(--muted)">›</span></button>
+    <div class="sec"><h2>Horario</h2></div>
+    <div class="box hrs" id="hrs"></div>
+    <div class="acts"><a href="tel:+525537839113">📞 Llamar</a><a id="waInfo" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    <a class="made" href="https://nuveth.pages.dev" target="_blank" rel="noopener">¿Quieres una app así para tu negocio?<br>Hecha por <b>NUVETH</b> · nuveth.pages.dev</a>
+  </div>
+</section>
+</div>
+
+<nav class="tabs"><div class="in2">
+  <button class="tab on" data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Inicio</button>
+  <button class="tab" data-go="lealtad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/></svg>Mi tarjeta</button>
+  <button class="tab mid" data-go="agendar"><span class="bub"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 13v4M10 15h4"/></svg></span>Agendar</button>
+  <button class="tab" data-go="cita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Mi cita</button>
+  <button class="tab" data-go="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Info</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
+
+<script src="qrcode.js"></script>
+<script>
+const WA="525537839113"; // número que recibe las citas (demo)
+const GOAL=8; // el 8º corte es gratis
+const SVC=[
+  {id:"corte",n:"Corte clásico",d:"Tijera o máquina, lavado incluido",p:180,m:40,e:"✂️"},
+  {id:"fade",n:"Fade / degradado",d:"Bajo, medio o alto",p:200,m:45,e:"💈"},
+  {id:"combo",n:"Corte + barba",d:"El favorito de la casa",p:260,m:60,e:"🔥"},
+  {id:"barba",n:"Arreglo de barba",d:"Toalla caliente y navaja",p:120,m:30,e:"🧔"},
+  {id:"nino",n:"Corte de niño",d:"Hasta 12 años",p:140,m:30,e:"🧒"},
+  {id:"cejas",n:"Cejas y detalles",d:"Perfilado a navaja",p:60,m:15,e:"🪒"},
+];
+const BARBERS=[
+  {id:"any",n:"El primero disponible",d:"Más horarios para elegir",c:"#7b7468",i:"★"},
+  {id:"carlos",n:"Carlos",d:"Fades y diseños · 8 años",c:"#d7263d",i:"C"},
+  {id:"memo",n:"Memo",d:"Barba y clásicos · 12 años",c:"#2457c5",i:"M"},
+  {id:"ale",n:"Ale",d:"Texturizados y niños · 5 años",c:"#d9a441",i:"A"},
+];
+const HOURS={0:[10,15],1:null,2:[10,20],3:[10,20],4:[10,20],5:[10,21],6:[9,19]}; // dom..sáb
+const DAYN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], MON=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DAYF=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>"$"+n.toLocaleString("es-MX");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let me=store.get("nv_me",null); if(!me){me={id:String(Math.floor(1000+Math.random()*9000)),nombre:"",cel:""}; store.set("nv_me",me);}
+let loy=store.get("nv_loy",{stamps:0,visits:0,redeemed:0});
+let appt=store.get("nv_appt",null);
+let bk={step:1,svc:null,barber:null,date:null,time:null};
+
+/* navegación */
+function go(v){
+  if(v==="cita"){ if(!appt){toast("Aún no tienes cita"); v="agendar";} else {showAppt(); v="agendar";} }
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.go===v||(v==="productos"&&t.dataset.go==="info")||(v==="agendar"&&t.dataset.go==="cita"&&bk.step===5)));
+  if(v==="agendar"&&bk.step!==5)renderBk(); if(v==="lealtad")renderLoy(); if(v==="inicio")renderHome();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b){ if(b.dataset.go==="agendar"&&bk.step===5){bk={step:1,svc:null,barber:null,date:null,time:null};} go(b.dataset.go);} });
+
+/* inicio */
+function ring(el,n){const r=24,c=2*Math.PI*r,f=Math.min(n,GOAL-1)/(GOAL-1);
+  el.innerHTML=`<circle cx="28" cy="28" r="${r}" fill="none" stroke="#3a4258" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="#d9a441" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#fff">${Math.min(n,GOAL-1)}/${GOAL-1}</text>`;}
+function renderHome(){
+  ring($("#miniRing"),loy.stamps);
+  const left=(GOAL-1)-loy.stamps;
+  $("#miniTx").textContent=left<=0?"¡Corte gratis listo!":`${loy.stamps} de ${GOAL-1} sellos`;
+  $("#miniSub").textContent=left<=0?"Úsalo en tu próxima visita":`Te ${left===1?"falta 1":"faltan "+left} para tu corte gratis`;
+  $("#nextAppt").innerHTML=appt?`<div class="sec"><h2>Tu próxima cita</h2></div><button class="box appt" style="width:100%;text-align:left" data-go="cita">${apptCard(appt)}</button>`:"";
+  $("#svcHome").innerHTML=SVC.slice(0,4).map(s=>`<button class="opt" data-quick="${s.id}"><div class="ic">${s.e}</div><div class="tx"><b>${s.n}</b><small>${s.m} min · ${s.d}</small></div><span class="pr">${money(s.p)}</span></button>`).join("");
+}
+document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]"); if(q){bk={step:2,svc:q.dataset.quick,barber:null,date:null,time:null}; go("agendar");}});
+function apptCard(a){const d=new Date(a.date+"T12:00"); const s=SVC.find(x=>x.id===a.svc), b=BARBERS.find(x=>x.id===a.barber);
+  return `<div class="d"><span>${DAYN[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div class="tx"><b>${s.n}</b><small>${a.time} · ${b.id==="any"?"Primer barbero disponible":"con "+b.n}</small></div><span class="pr f">${money(s.p)}</span>`;}
+
+/* agenda */
+function seed(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%1000)/1000}}
+function slotsFor(dateStr,barber){
+  const d=new Date(dateStr+"T12:00"), hr=HOURS[d.getDay()]; if(!hr)return [];
+  const r=seed(dateStr+barber), out=[], now=new Date();
+  for(let h=hr[0];h<hr[1];h++)for(const mm of [0,30]){const t=`${h}:${mm?"30":"00"}`; const dt=new Date(dateStr+"T"+String(h).padStart(2,"0")+":"+(mm?"30":"00"));
+    const taken=r()<(barber==="any"?.2:.42)||dt<new Date(now.getTime()+30*60000); out.push({t,taken});}
+  return out;
+}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function renderBk(){
+  const T=["¿Qué te hacemos?","¿Con quién?","¿Cuándo vienes?","Confirma tu cita"], S=["Elige tu servicio","Elige a tu barbero","Elige día y hora","Revisa y envía"];
+  $("#bkTitle").textContent=T[bk.step-1]; $("#bkSub").textContent=`Paso ${bk.step} de 4 · ${S[bk.step-1]}`; $("#steps").style.display="";
+  $$("#steps i").forEach((x,i)=>x.classList.toggle("on",i<bk.step));
+  let h="";
+  if(bk.step===1){ h=SVC.map(s=>`<button class="opt ${bk.svc===s.id?"on":""}" data-svc="${s.id}"><div class="ic">${s.e}</div><div class="tx"><b>${s.n}</b><small>${s.m} min · ${s.d}</small></div><span class="pr">${money(s.p)}</span></button>`).join("")+nav(!bk.svc,false); }
+  if(bk.step===2){ h=BARBERS.map(b=>`<button class="opt ${bk.barber===b.id?"on":""}" data-barber="${b.id}"><div class="av" style="background:${b.c}">${b.i}</div><div class="tx"><b>${b.n}</b><small>${b.d}</small></div></button>`).join("")+nav(!bk.barber,true); }
+  if(bk.step===3){
+    const days=[]; for(let i=0;i<10;i++){const d=new Date(); d.setDate(d.getDate()+i); days.push(d);}
+    if(!bk.date){const first=days.find(d=>HOURS[d.getDay()]&&slotsFor(ymd(d),bk.barber).some(s=>!s.taken)); bk.date=first?ymd(first):null;}
+    h=`<div class="days">${days.map((d,i)=>{const k=ymd(d),open=HOURS[d.getDay()]; return `<button class="day ${k===bk.date?"on":""} ${open?"":"off"}" data-date="${k}"><span>${i===0?"Hoy":i===1?"Mañana":DAYN[d.getDay()]}</span><b>${d.getDate()}</b><span>${open?MON[d.getMonth()]:"cerrado"}</span></button>`}).join("")}</div>`;
+    const sl=bk.date?slotsFor(bk.date,bk.barber):[];
+    h+=sl.some(s=>!s.taken)?`<div class="slots">${sl.map(s=>`<button class="slot ${s.taken?"taken":""} ${bk.time===s.t?"on":""}" data-time="${s.t}">${s.t}</button>`).join("")}</div>`:`<div class="box" style="margin-top:12px;text-align:center;color:var(--muted)">Sin horarios este día. Prueba otro 🙌</div>`;
+    h+=nav(!bk.time,true);
+  }
+  if(bk.step===4){
+    const s=SVC.find(x=>x.id===bk.svc), b=BARBERS.find(x=>x.id===bk.barber), d=new Date(bk.date+"T12:00");
+    h=`<div class="box sum"><div><span>Servicio</span><b>${s.n}</b></div><div><span>Barbero</span><b>${b.id==="any"?"Primero disponible":b.n}</b></div><div><span>Día</span><b>${DAYF[d.getDay()]} ${d.getDate()} de ${MON[d.getMonth()]}</b></div><div><span>Hora</span><b>${bk.time} · ${s.m} min</b></div><div><span>Total</span><b class="f" style="font-size:18px">${money(s.p)}</b></div></div>
+     <div class="box" style="margin-top:12px"><label class="lb" style="margin-top:0">TU NOMBRE</label><input class="in" id="fN" value="${esc(me.nombre)}" placeholder="¿Cómo te llamas?" autocomplete="name">
+     <label class="lb">CELULAR</label><input class="in" id="fC" value="${esc(me.cel)}" placeholder="10 dígitos" inputmode="tel" autocomplete="tel"><div class="err" id="err"></div></div>`+
+     `<div class="navb"><button class="cta back" data-bknav="-1">←</button><button class="cta" id="confirm">Confirmar cita</button></div>`;
+  }
+  $("#bk").innerHTML=h;
+}
+function nav(dis,back){return `<div class="navb">${back?`<button class="cta back" data-bknav="-1">←</button>`:""}<button class="cta alt" data-bknav="1" ${dis?"disabled":""}>Continuar →</button></div>`}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-svc],[data-barber],[data-date],[data-time],[data-bknav],#confirm"); if(!t)return;
+  if(t.dataset.svc){bk.svc=t.dataset.svc; bk.step=2; renderBk(); scrollTo(0,0); return;}
+  if(t.dataset.barber){bk.barber=t.dataset.barber; bk.date=null; bk.time=null; bk.step=3; renderBk(); scrollTo(0,0); return;}
+  if(t.dataset.date){bk.date=t.dataset.date; bk.time=null; renderBk(); return;}
+  if(t.dataset.time){bk.time=t.dataset.time; renderBk(); return;}
+  if(t.dataset.bknav){bk.step=Math.max(1,Math.min(4,bk.step+ +t.dataset.bknav)); renderBk(); scrollTo(0,0); return;}
+  if(t.id==="confirm")confirmBk();
+});
+document.addEventListener("input",e=>{if(e.target.id==="fN"){me.nombre=e.target.value;store.set("nv_me",me)} if(e.target.id==="fC"){me.cel=e.target.value;store.set("nv_me",me)}});
+function confirmBk(){
+  const err=$("#err");
+  if(!me.nombre.trim()){err.textContent="Escribe tu nombre."; $("#fN").focus(); return;}
+  if(me.cel.replace(/\D/g,"").length<10){err.textContent="Escribe tu celular a 10 dígitos."; $("#fC").focus(); return;}
+  appt={svc:bk.svc,barber:bk.barber,date:bk.date,time:bk.time,nombre:me.nombre.trim(),cel:me.cel.trim()}; store.set("nv_appt",appt);
+  bk.step=5; showAppt(true); confetti();
+}
+function waText(a){const s=SVC.find(x=>x.id===a.svc), b=BARBERS.find(x=>x.id===a.barber), d=new Date(a.date+"T12:00");
+  return [`💈 *Cita en La Navaja* (demo)`,``,`✂️ ${s.n} — ${money(s.p)}`,`📅 ${DAYF[d.getDay()]} ${d.getDate()} de ${MON[d.getMonth()]}, ${a.time}`,`👤 ${b.id==="any"?"Primer barbero disponible":"Con "+b.n}`,``,`Nombre: ${a.nombre}`,`Cel: ${a.cel}`,`Socio #${me.id} · ${loy.stamps} sellos`].join("\n");}
+function showAppt(fresh){
+  bk.step=5; $("#steps").style.display="none";
+  $("#bkTitle").textContent=fresh?"¡Cita apartada!":"Mi cita"; $("#bkSub").textContent=fresh?"Envíala por WhatsApp para confirmarla":"Te esperamos 5 minutos antes";
+  $("#bk").innerHTML=`${fresh?`<div class="done"><div class="ck"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>`:""}
+   <div class="box appt">${apptCard(appt)}</div>
+   <a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent(waText(appt))}" target="_blank" rel="noopener" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg>Confirmar por WhatsApp</a>
+   <button class="lnk" id="ics">📅 Agregar a mi calendario</button>
+   <button class="lnk" id="cancel" style="color:var(--red)">Cancelar cita</button>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#ics")){const s=SVC.find(x=>x.id===appt.svc); const [h,m]=appt.time.split(":").map(Number); const st=new Date(appt.date+"T00:00"); st.setHours(h,m); const en=new Date(st.getTime()+s.m*60000);
+    const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+"00";
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//La Navaja demo//ES","BEGIN:VEVENT","UID:"+Date.now()+"@lanavaja","DTSTAMP:"+f(new Date()),"DTSTART:"+f(st),"DTEND:"+f(en),"SUMMARY:"+s.n+" · La Navaja","LOCATION:Barbería La Navaja (demo)","BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:Tu cita es en 1 hora","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="cita-la-navaja.ics"; document.body.appendChild(a); a.click(); a.remove();}
+  if(e.target.closest("#cancel")){ if(confirm("¿Cancelar tu cita?")){appt=null; store.set("nv_appt",null); bk={step:1,svc:null,barber:null,date:null,time:null}; toast("Cita cancelada"); go("inicio");} }
+});
+
+/* lealtad */
+function renderLoy(){
+  $("#stamps").innerHTML=Array.from({length:GOAL},(_,i)=>{const on=i<loy.stamps, gift=i===GOAL-1; return `<div class="stamp ${on?"on":""} ${gift?"gift":""}">${gift?(on?"🎁":"GRATIS"):(on?`<svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="#14171f" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg>`:i+1)}</div>`}).join("");
+  $("#memberName").textContent=me.nombre?me.nombre.split(" ")[0]:"Socio"; $("#memberId").textContent="#"+me.id; $("#visits").textContent=loy.visits;
+  const ready=loy.stamps>=GOAL-1;
+  $("#rewardBanner").innerHTML=ready?`<div class="banner"><div><b>¡Tu corte gratis está listo!</b><small>Muéstralo al pagar</small></div><button class="cta" id="redeem">Usar</button></div>`:"";
+  const q=qrcode(0,"M"); q.addData(`LANAVAJA:SOCIO:${me.id}`); q.make(); $("#qr").innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});
+  const R=[{e:"✂️",n:"Corte gratis",d:`Al juntar ${GOAL-1} sellos`,ok:ready},{e:"🧴",n:"Producto -20%",d:"Ceras y aceites, desde 3 sellos",ok:loy.stamps>=3},{e:"🎂",n:"Barba gratis en tu cumpleaños",d:"Cada año",ok:false}];
+  $("#rewards").innerHTML=R.map(r=>`<div class="reward"><div class="ic">${r.e}</div><div class="tx"><b>${r.n}</b><small>${r.d}</small></div><span class="st ${r.ok?"ok":""}">${r.ok?"Disponible":"Bloqueado"}</span></div>`).join("");
+}
+$("#simBtn").addEventListener("click",()=>{ if(loy.stamps>=GOAL-1){toast("Primero usa tu corte gratis 🎁");return;} loy.stamps++; loy.visits++; store.set("nv_loy",loy); renderLoy(); renderHome();
+  if(loy.stamps>=GOAL-1){confetti(); toast("¡Ganaste un corte gratis!");} else toast(`+1 sello · llevas ${loy.stamps}`); });
+document.addEventListener("click",e=>{ if(e.target.closest("#redeem")){ loy.stamps=0; loy.redeemed++; loy.visits++; store.set("nv_loy",loy); renderLoy(); renderHome(); toast("¡Disfruta tu corte gratis! 💈"); } });
+
+/* info */
+$("#team").innerHTML=BARBERS.slice(1).map(b=>`<div class="m"><div class="av" style="background:${b.c}">${b.i}</div><b>${b.n}</b><small>${b.d.split(" · ")[0]}</small></div>`).join("");
+const today=new Date().getDay();
+$("#hrs").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===today?"today":""}"><span>${DAYF[i]}</span><span>${HOURS[i]?`${HOURS[i][0]}:00 – ${HOURS[i][1]}:00`:"Cerrado"}</span></div>`).join("");
+$("#waInfo").href=`https://wa.me/${WA}?text=${encodeURIComponent("Hola, tengo una pregunta sobre La Navaja (demo)")}`;
+
+
+/* productos (solo catálogo, sin compra) */
+const PROD=[
+  {c:"Cabello",n:"Cera mate",d:"Fijación media, acabado natural · 100 g",p:180,e:"🫙"},
+  {c:"Cabello",n:"Pomada brillante",d:"Base agua, peinados clásicos · 100 g",p:190,e:"✨"},
+  {c:"Cabello",n:"Polvo texturizador",d:"Volumen sin peso · 20 g",p:210,e:"🌪️"},
+  {c:"Cabello",n:"Gel fijación extrema",d:"Todo el día · 250 ml",p:120,e:"🧪"},
+  {c:"Barba",n:"Aceite para barba",d:"Suaviza y da brillo · 30 ml",p:220,e:"💧"},
+  {c:"Barba",n:"Bálsamo para barba",d:"Controla y nutre · 60 g",p:200,e:"🧴"},
+  {c:"Barba",n:"Shampoo para barba",d:"Limpieza suave · 150 ml",p:160,e:"🫧"},
+  {c:"Barba",n:"Aftershave",d:"Calma después de la navaja · 100 ml",p:230,e:"🌿"},
+  {c:"Accesorios",n:"Peine de madera",d:"Antiestático, bolsillo",p:90,e:"🪮"},
+  {c:"Accesorios",n:"Cepillo de cerdas",d:"Para barba y fade",p:150,e:"🪥"},
+  {c:"Accesorios",n:"Kit barba completo",d:"Aceite, bálsamo y peine",p:450,e:"🎁"},
+];
+const PCATS=["Todos","Cabello","Barba","Accesorios"]; let pcat="Todos";
+const prodCard=p=>`<div class="prod"><div class="em">${p.e}</div><b>${p.n}</b><small>${p.d}</small><span class="pr">${money(p.p)}</span></div>`;
+function renderProds(){ $("#pcats").innerHTML=PCATS.map(c=>`<button class="pchip ${c===pcat?"on":""}" data-pcat="${c}">${c}</button>`).join("");
+  $("#prods").innerHTML=PROD.filter(p=>pcat==="Todos"||p.c===pcat).map(prodCard).join(""); }
+document.addEventListener("click",e=>{const c=e.target.closest("[data-pcat]"); if(c){pcat=c.dataset.pcat; renderProds();}});
+$("#prodHome").innerHTML=PROD.filter((_,i)=>[0,4,5,10].includes(i)).map(p=>`<div class="hprod">${prodCard(p)}</div>`).join("");
+renderProds();
+
+/* utilidades */
+let tt; function toast(m){const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1900);}
+function confetti(){const c=$("#confetti"),x=c.getContext("2d"),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
+  const cols=["#d7263d","#2457c5","#d9a441","#ffffff","#14171f"]; const P=Array.from({length:90},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.025-H*.005,s:(4+Math.random()*6)*devicePixelRatio,c:cols[Math.random()*5|0],r:Math.random()*6}));
+  let f=0; (function step(){x.clearRect(0,0,W,H); P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=H*.0009;p.r+=.2; x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}); if(++f<110)requestAnimationFrame(step); else x.clearRect(0,0,W,H);})();}
+
+/* instalar */
+let deferred=null; const inst=$("#install");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!standalone&&!store.get("nv_noinst",false)&&isIOS){$("#installTx").innerHTML="Toca <b>Compartir</b> ⬆️ y luego <b>Agregar a inicio</b>"; $("#installGo").style.display="none"; inst.classList.add("on");}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault(); deferred=e; if(!standalone&&!store.get("nv_noinst",false))inst.classList.add("on");});
+$("#installGo").addEventListener("click",async()=>{if(!deferred){toast("Usa el menú del navegador → Instalar app");return;} deferred.prompt(); await deferred.userChoice; deferred=null; inst.classList.remove("on");});
+$("#installX").addEventListener("click",()=>{inst.classList.remove("on"); store.set("nv_noinst",true);});
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+renderHome();
+</script>
+</body>
+</html>
