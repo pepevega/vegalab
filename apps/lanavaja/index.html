@@ -130,7 +130,7 @@ label.lb{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px;let
 .tab.mid .bub{width:50px;height:50px;border-radius:17px;background:var(--red);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 16px rgba(215,38,61,.35);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(98px + var(--sb));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;z-index:40;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.install{margin:14px 0 0;background:#fff;border-radius:18px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
+.install{margin:0;background:#fff;border-radius:18px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
 .install.on{display:flex}
 .install .ic{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
 .install b{display:block;font:600 15px Fredoka}.install small{color:var(--muted);font-size:12.5px;display:block;line-height:1.3}
@@ -189,10 +189,10 @@ label.lb{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px;let
     <p>Aparta tu lugar en segundos y junta sellos: tu 8º corte va por la casa.</p>
     <button class="cta" data-go="agendar">Agendar cita →</button>
   </div>
-  <div class="pad" style="padding-top:22px">
-    <button class="mini" data-go="lealtad"><svg class="ring" id="miniRing" viewBox="0 0 56 56"></svg><div><b id="miniTx">0 de 7 sellos</b><small id="miniSub">Te faltan 7 para tu corte gratis</small></div><span style="margin-left:auto;font-size:20px;color:#aab0c2">›</span></button>
-    <div id="nextAppt"></div>
+  <div class="pad" style="padding-top:16px">
     <div class="install on" id="install" data-install-guide style="cursor:pointer"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></div><div><b>Instala la app</b><small id="installTx">Guía para iPhone y Android, paso a paso</small></div><button class="go" id="installGo" data-install-guide>Ver cómo</button></div>
+    <button class="mini" style="margin-top:12px" data-go="lealtad"><svg class="ring" id="miniRing" viewBox="0 0 56 56"></svg><div><b id="miniTx">0 de 7 sellos</b><small id="miniSub">Te faltan 7 para tu corte gratis</small></div><span style="margin-left:auto;font-size:20px;color:#aab0c2">›</span></button>
+    <div id="nextAppt"></div>
     <div class="sec"><h2>Promos</h2></div>
     <div class="srow">
       <div class="promo" style="background:linear-gradient(135deg,#d7263d,#ff5c6f)"><b>Martes de barba</b><span>Corte + barba por $230 todo el martes</span><i>🧔</i></div>
