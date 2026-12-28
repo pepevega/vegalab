@@ -192,7 +192,7 @@ label.lb{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px;let
   <div class="pad" style="padding-top:22px">
     <button class="mini" data-go="lealtad"><svg class="ring" id="miniRing" viewBox="0 0 56 56"></svg><div><b id="miniTx">0 de 7 sellos</b><small id="miniSub">Te faltan 7 para tu corte gratis</small></div><span style="margin-left:auto;font-size:20px;color:#aab0c2">›</span></button>
     <div id="nextAppt"></div>
-    <div class="install" id="install"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></div><div><b>Instala la app</b><small id="installTx">Guía para iPhone y Android</small></div><button class="go" id="installGo" data-install-guide>Ver cómo</button><button class="x" id="installX" aria-label="Cerrar">×</button></div>
+    <div class="install on" id="install" data-install-guide style="cursor:pointer"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></div><div><b>Instala la app</b><small id="installTx">Guía para iPhone y Android</small></div><button class="go" id="installGo" data-install-guide>Ver cómo</button></div>
     <div class="sec"><h2>Promos</h2></div>
     <div class="srow">
       <div class="promo" style="background:linear-gradient(135deg,#d7263d,#ff5c6f)"><b>Martes de barba</b><span>Corte + barba por $230 todo el martes</span><i>🧔</i></div>
@@ -447,8 +447,7 @@ function confetti(){const c=$("#confetti"),x=c.getContext("2d"),W=c.width=innerW
 const inst=$("#install");
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-if(!standalone&&!store.get("nv_noinst",false))inst.classList.add("on");
-$("#installX").addEventListener("click",()=>{inst.classList.remove("on"); store.set("nv_noinst",true);});
+inst.classList.add("on");
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 renderHome();

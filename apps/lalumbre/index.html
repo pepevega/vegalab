@@ -175,7 +175,7 @@ label.lb{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px;let
       <p>Pide en segundos y te confirmamos por WhatsApp.</p>
       <button class="cta" data-go="menu">Ver el menú →</button>
     </div>
-    <div class="install" id="install"><div class="ic">🔥</div><div><b>Instala la app</b><small id="installTx">Guía para iPhone y Android</small></div><button class="go" id="installGo" data-install-guide>Ver cómo</button><button class="x" id="installX" aria-label="Cerrar">×</button></div>
+    <div class="install on" id="install" data-install-guide style="cursor:pointer"><div class="ic">🔥</div><div><b>Instala la app</b><small id="installTx">Guía para iPhone y Android</small></div><button class="go" id="installGo" data-install-guide>Ver cómo</button></div>
     <div class="pad">
       <div class="sec"><h2>Promos de hoy</h2></div>
       <div class="promo">
@@ -356,9 +356,8 @@ let tt; function toast(m){const t=$("#toast"); t.textContent=m; t.classList.add(
 const inst=$("#install");
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-if(!standalone&&!store.get("ll_noinst",false))inst.classList.add("on");
-$("#installX").addEventListener("click",()=>{inst.classList.remove("on"); store.set("ll_noinst",true);});
-addEventListener("appinstalled",()=>{inst.classList.remove("on"); toast("¡App instalada!");});
+inst.classList.add("on");
+addEventListener("appinstalled",()=>toast("¡App instalada!"));
 
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 

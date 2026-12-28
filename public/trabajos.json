@@ -18,6 +18,30 @@
     "link": "https://firmacarmona.pages.dev"
   },
   {
+    "tipo": "app",
+    "titulo": "La Navaja · App de barbería",
+    "cliente": "App demo · iPhone y Android",
+    "descripcion": "Agenda de citas en 4 pasos con confirmación por WhatsApp y recordatorio en el calendario, tarjeta de lealtad con sellos y QR personal (el 8º corte es gratis), catálogo de productos con precios, horarios y equipo. Se instala en el cel y funciona sin internet.",
+    "pantallas": [
+      "trabajos/app-lanavaja-1.webp",
+      "trabajos/app-lanavaja-2.webp",
+      "trabajos/app-lanavaja-3.webp"
+    ],
+    "link": "https://lanavaja-demo.pages.dev"
+  },
+  {
+    "tipo": "app",
+    "titulo": "La Lumbre · App de taquería",
+    "cliente": "App demo · iPhone y Android",
+    "descripcion": "Menú por categorías con buscador, platillos con opciones, carrito con envío y pedido directo por WhatsApp, promos del día y horario con aviso de abierto o cerrado. Se instala en el cel y funciona sin internet.",
+    "pantallas": [
+      "trabajos/app-lalumbre-1.webp",
+      "trabajos/app-lalumbre-2.webp",
+      "trabajos/app-lalumbre-3.webp"
+    ],
+    "link": "https://lalumbre-demo.pages.dev"
+  },
+  {
     "tipo": "nfc",
     "titulo": "Mi tarjeta NFC",
     "cliente": "Para mí",
