@@ -226,7 +226,7 @@
     <ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
-      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
       <li><a href="#proceso">Cómo trabajo</a></li>
       <li><a href="cotizar.html">Cotiza</a></li>
       <li><a href="#contacto" class="cta">¡Hablemos!</a></li>
@@ -359,23 +359,18 @@
 </section>
 
 <section id="experiencia">
-  <svg class="spark" style="top:64px;right:10%"><use href="#spark"/></svg>
+  <svg class="spark" style="top:56px;right:10%"><use href="#spark"/></svg>
   <div class="wrap">
     <div class="hand eyebrow reveal">Mi experiencia</div>
     <h2 class="reveal">Más de 10 años creando apps</h2>
-    <p class="lead reveal">Soy ingeniero en Tecnologías de la Información y desde 2015 diseño, desarrollo y pruebo apps para bancos y grandes empresas. Esa misma experiencia es la que pongo en cada proyecto de NUVETH.</p>
+    <p class="lead reveal">Para bancos y grandes empresas. Esa misma experiencia es la que pongo en cada proyecto de NUVETH.</p>
     <div class="rule"></div>
     <div class="xstats">
       <div class="xstat reveal"><b>10+</b><span>años desarrollando apps</span></div>
       <div class="xstat reveal"><b>Bancos y empresas</b><span>apps que usan miles de personas</span></div>
       <div class="xstat reveal"><b>Diseño · Código · Pruebas</b><span>todo el proceso, en un solo lugar</span></div>
     </div>
-    <div class="grid xgrid">
-      <div class="card reveal"><h3>Diseño que se entiende</h3><p>Diseño pantallas, páginas y tarjetas pensando en quien las va a usar: claras, bonitas y fáciles de usar desde el celular.</p></div>
-      <div class="card reveal"><h3>Pruebas en todo el proceso</h3><p>Pruebo cada parte mientras la desarrollo, no solo al final, para que todo funcione bien desde el primer día.</p></div>
-      <div class="card reveal"><h3>De la idea a publicarla</h3><p>Te acompaño en todo: entender lo que necesitas, diseñarlo, desarrollarlo y ponerlo en línea o en la App Store.</p></div>
-      <div class="card reveal"><h3>No te dejo solo</h3><p>Después de entregar sigo contigo para ajustes, dudas o lo que tu proyecto necesite para crecer.</p></div>
-    </div>
+    <a class="btn reveal" href="sobre-mi.html">Conoce mi experiencia →</a>
   </div>
 </section>
 
@@ -454,7 +449,8 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a,button'); if (!a) return;
       const h = a.getAttribute('href') || '';
-      if (h.startsWith('cotizar.html')) tk(a.closest('nav') ? 'nav:cotizar' : (h.includes('ajustes') ? 'chip:ajustes' : 'chip:cotizar'));
+      if (h.startsWith('sobre-mi.html')) tk(a.closest('nav') ? 'nav:sobremi' : 'chip:sobremi');
+      else if (h.startsWith('cotizar.html')) tk(a.closest('nav') ? 'nav:cotizar' : (h.includes('ajustes') ? 'chip:ajustes' : 'chip:cotizar'));
       else if (a.closest('nav') && h.startsWith('#') && h.length > 1) tk('nav:' + h.slice(1));
       else if (a.classList.contains('chip') && h.startsWith('#')) tk('chip:' + h.slice(1));
       else if (h.includes('wa.me')) tk('whatsapp:' + (a.closest('section,header,nav')?.id || 'inicio'));

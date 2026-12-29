@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre mí · NUVETH — José Luis Vega</title>
+<meta name="description" content="Tarjetas NFC de presentación con tu diseño, páginas web, aplicaciones e impresión 3D. De la idea a tu mano.">
+<meta property="og:title" content="NUVETH · From nothing, into something">
+<meta property="og:description" content="Tarjetas NFC, páginas web, aplicaciones e impresión 3D. Tú lo imaginas, yo lo hago real.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+  @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+  :root{--ink:#111;--paper:#fff;--soft:#f4f4f2;--line:2.5px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .hand{font-family:Caveat,cursive;font-weight:700}
+  h1,h2,h3,.logo,.btn,.link,.step .dot{font-family:Fredoka,Nunito,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+  .spark{position:absolute;width:22px;height:22px;pointer-events:none}
+  .circuit{position:absolute;pointer-events:none;stroke:var(--ink);stroke-width:2.5;fill:none}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:var(--line) solid var(--ink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+  .logo{letter-spacing:.04em!important;font-size:24px!important}
+  .brand{text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+  .brandtxt{display:flex;flex-direction:column}
+  .mark{width:42px;height:42px;background:var(--ink);border-radius:11px;display:grid;place-items:center;flex:none}
+  .mark svg{width:28px;height:28px}
+  .slogan{font:700 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#555;margin-top:4px}
+  .slogan{white-space:nowrap}
+  @media(max-width:420px){.slogan{font-size:9px;letter-spacing:.03em}.logo{font-size:21px!important}.mark{width:36px;height:36px}.mark svg{width:24px;height:24px}.brand{gap:8px}}
+  .logo b{display:inline-block;background:var(--ink);color:var(--paper);padding:0 4px;margin:0 1px;border-radius:4px;font-weight:700}
+  .logo span{display:inline-block;width:8px;height:8px;background:var(--ink);margin-left:4px}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav ul a{text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
+  nav ul a:hover{background:var(--soft)}
+  nav .cta{border:var(--line) solid var(--ink)}
+  @media(max-width:640px){nav ul li:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{padding:120px 0 110px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hello{font-size:38px;transform:rotate(-4deg);display:inline-block;margin-bottom:4px}
+  h1{font-size:clamp(46px,8vw,84px);font-weight:700;letter-spacing:-.035em;line-height:1}
+  .underline{width:58%;height:7px;background:var(--ink);border-radius:9px;margin:18px 0 22px}
+  .tag{font-size:clamp(18px,2.4vw,22px);font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag svg{width:18px;height:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:var(--line) solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;font-size:15px;text-decoration:none;background:var(--paper);transition:transform .15s, box-shadow .15s}
+  .chip:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .chip svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
+  .chip:nth-child(1){transform:rotate(-1.5deg)}
+  .hero-btns{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;text-decoration:none;border:var(--line) solid var(--ink);transition:transform .15s, box-shadow .15s}
+  .btn.dark{background:var(--ink);color:var(--paper)}
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}
+  .btn.dark:hover{box-shadow:4px 4px 0 #888}
+  .btn svg{width:20px;height:20px}
+
+  .art{position:relative;aspect-ratio:1/1;max-width:420px;justify-self:end;width:100%}
+  .art svg.main{width:100%;height:100%}
+  .badge{position:absolute;right:-6px;bottom:2%;width:122px;height:122px;font-size:21px!important;border-radius:50%;border:var(--line) solid var(--ink);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.05;transform:rotate(-8deg);box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--ink)}
+  .badge svg{width:26px;height:26px;margin-bottom:4px}
+  .phone{animation:tap 3.4s ease-in-out infinite;transform-origin:70% 40%}
+  .wave{animation:pulse 3.4s ease-in-out infinite}
+  @keyframes tap{0%,100%{transform:translate(0,0) rotate(0)}45%,60%{transform:translate(-14px,14px) rotate(-3deg)}}
+  @keyframes pulse{0%,35%,100%{opacity:.25}50%,62%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.phone,.wave{animation:none}}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{justify-self:center;max-width:250px;order:-1}.hero{padding:28px 0 72px}.tag{display:block}.tag svg{display:inline;vertical-align:-2px;margin:0 4px}}
+
+  /* sections */
+  section{padding:88px 0;position:relative}
+  .eyebrow{font-size:32px;display:inline-block;transform:rotate(-3deg)}
+  h2{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+  .lead{font-size:19px;font-weight:600;max-width:560px;color:#333}
+  .rule{width:120px;height:6px;background:var(--ink);border-radius:9px;margin:20px 0 40px}
+
+  #servicios,#proceso{background:var(--soft);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:var(--line) solid var(--ink);border-radius:26px;padding:30px;position:relative;transition:transform .18s, box-shadow .18s}
+  .card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+  .card .ico{width:58px;height:58px;border:var(--line) solid var(--ink);border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+  .card .ico svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .card p{font-weight:600;color:#333}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .card li{font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+  .card .num{position:absolute;top:22px;right:26px;font-size:22px;color:#999}
+
+  /* proceso */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;top:38px;left:16%;right:16%;border-top:3px dashed var(--ink);z-index:0}
+  .step{text-align:center;padding:0 18px;position:relative;z-index:1}
+  .step .dot{width:78px;height:78px;border-radius:50%;border:var(--line) solid var(--ink);background:var(--paper);display:grid;place-items:center;margin:0 auto 18px;font-size:30px}
+  .step h3{font-size:22px;font-weight:700;margin-bottom:6px}
+  .step p{font-weight:600;color:#333;max-width:260px;margin:0 auto}
+  @media(max-width:720px){.steps{grid-template-columns:1fr;gap:36px}.steps::before{display:none}}
+
+  /* contacto */
+  .quote{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:26px;padding:24px 28px}
+  .quote h3{font-size:26px;font-weight:700;line-height:1.1}
+  .quote p{margin:4px 0 0;font-weight:600;color:#d6d6d6}
+  .quote .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .quote .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .quote .btn.ghost{background:transparent;color:var(--paper)}
+  .quote .btn:hover{box-shadow:4px 4px 0 #777}
+  /* experiencia */
+  #experiencia{border-top:var(--line) solid var(--ink)}
+  .xstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+  .xstat{border:var(--line) solid var(--ink);border-radius:22px;padding:18px 20px;background:var(--paper)}
+  .xstat b{display:block;font:700 34px/1.05 Fredoka,Nunito,sans-serif;margin-bottom:4px}
+  .xgrid h3{font-size:22px;font-weight:700;margin-bottom:8px}.xgrid p{font-weight:600;color:#333;margin:0}
+  @media(max-width:720px){.xgrid{grid-template-columns:1fr}}
+  .xstat span{font-weight:700;color:#333;font-size:15px}
+  .xline{position:relative;display:grid;gap:18px;padding-left:34px}
+  .xline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;border-left:3px dashed var(--ink)}
+  .xjob{position:relative;border:var(--line) solid var(--ink);border-radius:22px;padding:20px 22px;background:var(--paper);transition:transform .18s,box-shadow .18s}
+  .xjob:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+  .xjob::before{content:"";position:absolute;left:-31px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+  .xjob.now::before{background:var(--ink)}
+  .xjob .when{display:inline-block;font-weight:800;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+  .xjob.now .when{background:var(--ink);color:var(--paper)}
+  .xjob h3{font-size:22px;font-weight:700}
+  .xjob .role{font-weight:800;color:#555;font-size:15px;margin:2px 0 8px}
+  .xjob p{font-weight:600;color:#333;margin:0}
+  .xcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+  .xbox{border:var(--line) solid var(--ink);border-radius:22px;padding:20px 22px;background:var(--soft)}
+  .xbox h3{font-size:19px;font-weight:700;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{font-size:14px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--paper)}
+  .xbox p{font-weight:600;color:#333;margin:0}
+  @media(max-width:720px){.xstats{grid-template-columns:1fr}.xcols{grid-template-columns:1fr}.xstat b{font-size:34px}}
+  #contacto{border-top:var(--line) solid var(--ink)}
+  .contact{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+  @media(max-width:760px){.contact{grid-template-columns:1fr;gap:40px}.qrbox{justify-self:center}}
+  .qrbox{position:relative;text-align:center}
+  .qrbox .scan{font-size:36px;transform:rotate(-6deg);display:inline-block;margin-bottom:6px}
+  .qr{width:230px;padding:18px;border:3px solid var(--ink);border-radius:30px;background:var(--paper);transform:rotate(-2deg)}
+  .qr img{width:100%;display:block}
+  .qrbox .pill{display:inline-block;margin-top:-14px;position:relative;background:var(--paper);border:var(--line) solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:800;font-size:14px;text-decoration:none}
+  .links{display:flex;flex-direction:column;gap:14px;margin:26px 0}
+  .link{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:700;font-size:clamp(20px,3vw,28px);width:fit-content}
+  .link .ib{width:54px;height:54px;border:var(--line) solid var(--ink);border-radius:16px;display:grid;place-items:center;flex:none;transition:background .15s}
+  .link .ib svg{width:26px;height:26px}
+  .link:hover .ib{background:var(--ink)}
+  .link:hover .ib svg{filter:invert(1)}
+  .link.mail{font-size:clamp(16px,2.4vw,22px);font-weight:800;word-break:break-all}
+  .motto{font-size:clamp(30px,4vw,40px);transform:rotate(-2deg);display:inline-block;margin-top:10px}
+
+  footer{border-top:var(--line) solid var(--ink);padding:26px 0;font-weight:700;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+
+  /* trabajos */
+  #trabajos .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 34px}
+  .filter{font:700 15px Nunito,sans-serif;border:var(--line) solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  @media(max-width:760px){.works{grid-template-columns:1fr}}
+  .work{border:var(--line) solid var(--ink);border-radius:26px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+  .work.wide{grid-column:1/-1}
+  .work[hidden]{display:none}
+  .work .stage{background:var(--soft);border-bottom:var(--line) solid var(--ink);padding:28px;display:grid;place-items:center;position:relative;min-height:240px}
+  .work .body{padding:22px 26px 26px}
+  .work .kind{font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:10px}
+  .work h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .work .client{font-weight:700;color:#666;font-size:15px;margin:2px 0 8px}
+  .work p{font-weight:600;color:#333}
+  .work .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;text-decoration:none;border-bottom:2.5px solid var(--ink)}
+  /* tarjeta que voltea */
+  .flip{width:100%;max-width:400px;aspect-ratio:1000/650;perspective:1200px;cursor:pointer;background:none;border:0;padding:0}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;backface-visibility:hidden;box-shadow:0 14px 30px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12)}
+  .flip.round img{border-radius:22px}
+  .flip img.back{transform:rotateY(180deg)}
+  .hint{position:absolute;bottom:8px;right:16px;font-size:20px;color:#555}
+  .work .stage:has(.flip){padding-bottom:44px}
+  /* web en dispositivos */
+  .devices{position:relative;width:100%;max-width:820px;padding-right:9%}
+  .browser{border:var(--line) solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+  .browser .bar{height:26px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 10px;background:#fff}
+  .browser .bar i{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}
+  .browser .bar span{margin-left:10px;font-size:11px;font-weight:700;color:#555}
+  .browser img{display:block;width:100%}
+  .phones{display:flex;gap:14px;justify-content:center;align-items:flex-end;width:100%}
+  .phones .ph{flex:1;max-width:190px;border:5px solid var(--ink);border-radius:24px;overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+  .phones .ph:nth-child(2){transform:translateY(-14px)}
+  .phones .ph img{display:block;width:100%}
+  @media(max-width:720px){.phones{gap:8px}.phones .ph{border-width:4px;border-radius:16px}}
+  .phone-m{position:absolute;right:0;bottom:-14px;width:22%;border:5px solid var(--ink);border-radius:22px;overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .phone-m img{display:block;width:100%}
+  @media(max-width:820px){.hide-sm{display:none}}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.8 6.6 4.8 10.8 12 12-7.2 1.2-11.2 5.4-12 12-.8-6.6-4.8-10.8-12-12 7.2-1.2 11.2-5.4 12-12z" fill="#111"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="#111" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="NUVETH, from nothing, into something"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 70V27l48 46V30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="80" r="8" fill="#111" stroke="#fff" stroke-width="5"/><circle cx="74" cy="20" r="10" fill="#fff"/></svg></span><span class="brandtxt"><span class="logo">NUVETH</span><small class="slogan">From nothing, into something</small></span></a>
+    <ul>
+      <li><a href="/#servicios">Servicios</a></li>
+      <li><a href="/#trabajos">Trabajos</a></li>
+      <li><a href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+      <li><a href="/#proceso">Cómo trabajo</a></li>
+      <li><a href="cotizar.html">Cotiza</a></li>
+      <li><a href="#contacto" class="cta">¡Hablemos!</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="sobremi" style="border-top:0">
+  <svg class="spark" style="top:64px;right:10%"><use href="#spark"/></svg>
+  <div class="wrap">
+    <div class="hand eyebrow reveal">Sobre mí</div>
+    <h1 class="reveal" style="font-size:clamp(36px,6vw,58px);line-height:1.02">Más de 10 años creando apps</h1>
+    <p class="lead reveal">Soy ingeniero en Tecnologías de la Información y desde 2015 diseño, desarrollo y pruebo apps para bancos y grandes empresas. Esa misma experiencia es la que pongo en cada proyecto de NUVETH.</p>
+    <div class="rule"></div>
+    <div class="xstats">
+      <div class="xstat reveal"><b>10+</b><span>años desarrollando apps</span></div>
+      <div class="xstat reveal"><b>Bancos y empresas</b><span>apps que usan miles de personas</span></div>
+      <div class="xstat reveal"><b>Diseño · Código · Pruebas</b><span>todo el proceso, en un solo lugar</span></div>
+    </div>
+    <div class="grid xgrid">
+      <div class="card reveal"><h3>Diseño que se entiende</h3><p>Diseño pantallas, páginas y tarjetas pensando en quien las va a usar: claras, bonitas y fáciles de usar desde el celular.</p></div>
+      <div class="card reveal"><h3>Pruebas en todo el proceso</h3><p>Pruebo cada parte mientras la desarrollo, no solo al final, para que todo funcione bien desde el primer día.</p></div>
+      <div class="card reveal"><h3>De la idea a publicarla</h3><p>Te acompaño en todo: entender lo que necesitas, diseñarlo, desarrollarlo y ponerlo en línea o en la App Store.</p></div>
+      <div class="card reveal"><h3>No te dejo solo</h3><p>Después de entregar sigo contigo para ajustes, dudas o lo que tu proyecto necesite para crecer.</p></div>
+    </div>
+    <div class="quote reveal"><div><h3>¿Platicamos tu proyecto?</h3><p>Cotiza en 1 minuto o escríbeme directo por WhatsApp.</p></div><div class="acts"><a class="btn" href="cotizar.html#cotizar">Cotizar mi proyecto</a><a class="btn ghost" href="https://wa.me/5215537839113" target="_blank" rel="noopener">WhatsApp</a></div></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <svg class="circuit hide-sm" style="top:30px;right:0;width:340px;height:90px" viewBox="0 0 340 90"><path d="M340 12H160l-30 30H20"/><circle cx="14" cy="42" r="6" fill="#fff"/><path d="M340 50H220l-28 28h-80"/><circle cx="106" cy="78" r="5" fill="#fff"/></svg>
+  <svg class="spark" style="bottom:60px;right:12%"><use href="#spark"/></svg>
+  <svg class="spark" style="top:70px;left:4%;width:14px;height:14px"><use href="#spark"/></svg>
+  <div class="wrap contact">
+    <div class="qrbox reveal">
+      <div class="hand scan">¡Escanéame!</div>
+      <div class="qr"><img src="qr-whatsapp.svg" alt="Código QR que abre un chat de WhatsApp con José Luis Vega"></div>
+      <a class="pill" href="https://wa.me/5215537839113" target="_blank" rel="noopener">Abre mi WhatsApp</a>
+    </div>
+    <div class="reveal">
+      <h2>¡Hablemos!</h2>
+      <div class="links">
+        <a class="link" href="https://wa.me/5215537839113" target="_blank" rel="noopener"><span class="ib"><svg><use href="#wa"/></svg></span>55 3783 9113</a>
+      </div>
+      <a class="btn" href="contacto.vcf" download><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Guardar mi contacto</a>
+      <div><span class="hand motto">Tú lo imaginas, yo lo hago real</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 NUVETH · From nothing, into something</span><span>Tarjetas NFC · Páginas web · Aplicaciones · Impresión 3D</span></div>
+</footer>
+
+<script>
+
+  const KIND = { web:'Página web', nfc:'Tarjeta NFC', app:'Aplicación', '3d':'Impresión 3D' };
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function stage(w){
+    if (w.tipo === 'web') {
+      const host = esc((w.link||'').replace(/^https?:\/\//,''));
+      return `<div class="devices"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>${host}</span></div><img src="${esc(w.escritorio)}" alt="Vista en computadora de ${esc(w.titulo)}" loading="lazy"></div>${w.movil?`<div class="phone-m"><img src="${esc(w.movil)}" alt="Vista en celular de ${esc(w.titulo)}" loading="lazy"></div>`:''}</div>`;
+    }
+    if (w.pantallas) {
+      return `<div class="phones">${w.pantallas.map((p,i)=>`<div class="ph"><img src="${esc(p)}" alt="Pantalla ${i+1} de ${esc(w.titulo)}" loading="lazy"></div>`).join('')}</div>`;
+    }
+    if (w.frente && w.reverso) {
+      return `<button class="flip${w.redondeo?' round':''}" aria-label="Voltear tarjeta: ${esc(w.titulo)}"><div class="inner"><img src="${esc(w.frente)}" alt="Frente de ${esc(w.titulo)}" loading="lazy"><img class="back" src="${esc(w.reverso)}" alt="Reverso de ${esc(w.titulo)}" loading="lazy"></div></button><span class="hand hint">toca para voltear ↻</span>`;
+    }
+    return w.imagen ? `<img src="${esc(w.imagen)}" alt="${esc(w.titulo)}" loading="lazy" style="max-width:100%;border-radius:14px">` : '';
+  }
+  function card(w){
+    return `<article class="work${w.tipo==='web'||w.pantallas?' wide':''}" data-tipo="${esc(w.tipo)}">
+      <div class="stage">${stage(w)}</div>
+      <div class="body"><span class="kind">${KIND[w.tipo]||esc(w.tipo)}</span><h3>${esc(w.titulo)}</h3>
+      ${w.cliente?`<div class="client">${esc(w.cliente)}</div>`:''}<p>${esc(w.descripcion)}</p>
+      ${w.link?`<a class="go" href="${esc(w.link)}" target="_blank" rel="noopener">${w.tipo==='app'?'Probar la app ↗':'Ver sitio en vivo ↗'}</a>`:''}</div></article>`;
+  }
+  fetch('trabajos.json').then(r=>r.json()).then(list=>{
+    const box=document.getElementById('works'); if(!box) return;
+    box.innerHTML=list.map(card).join('');
+    box.addEventListener('click',e=>{const f=e.target.closest('.flip'); if(f) f.classList.toggle('on');});
+    const used=new Set(list.map(w=>w.tipo));
+    document.querySelectorAll('.filter').forEach(b=>{
+      if(b.dataset.f!=='todos' && !used.has(b.dataset.f)) b.hidden=true;
+      b.addEventListener('click',()=>{
+        document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));
+        box.querySelectorAll('.work').forEach(w=>w.hidden=!(b.dataset.f==='todos'||w.dataset.tipo===b.dataset.f));
+      });
+    });
+  });
+
+  /* contador de visitas y clicks (sin cookies ni datos personales) */
+  const tk = n => { try { const b = new Blob([JSON.stringify({e:n})], {type:'application/json'}); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/e', b))) fetch('/api/e', {method:'POST', body:b, keepalive:true}); } catch(e){} };
+  (() => {
+    if (location.hostname === 'localhost' || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
+    tk('visita');
+    try { const d = new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); if (localStorage.getItem('nv_day') !== d) { localStorage.setItem('nv_day', d); tk('persona'); } } catch(e){}
+    const seen = new Set();
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); tk('seccion:' + e.target.id); so.unobserve(e.target); } }), { threshold: .35 });
+    document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a,button'); if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (h.startsWith('cotizar.html')) tk(a.closest('nav') ? 'nav:cotizar' : (h.includes('ajustes') ? 'chip:ajustes' : 'chip:cotizar'));
+      else if (a.closest('nav') && h.startsWith('#') && h.length > 1) tk('nav:' + h.slice(1));
+      else if (a.classList.contains('chip') && h.startsWith('#')) tk('chip:' + h.slice(1));
+      else if (h.includes('wa.me')) tk('whatsapp:' + (a.closest('section,header,nav')?.id || 'inicio'));
+      else if (h.endsWith('.vcf')) tk('contacto');
+      else if (a.classList.contains('filter')) tk('filtro:' + a.dataset.f);
+      else if (a.classList.contains('go')) { try { tk('proyecto:' + new URL(h).hostname.split('.')[0]); } catch(_){} }
+      else if (a.classList.contains('flip')) tk('voltear');
+      else if (h === '#trabajos') tk('nav:trabajos');
+    }, true);
+  })();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
