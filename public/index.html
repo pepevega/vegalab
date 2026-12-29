@@ -111,6 +111,32 @@
   @media(max-width:720px){.steps{grid-template-columns:1fr;gap:36px}.steps::before{display:none}}
 
   /* contacto */
+  /* experiencia */
+  #experiencia{border-top:var(--line) solid var(--ink)}
+  .xstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+  .xstat{border:var(--line) solid var(--ink);border-radius:22px;padding:18px 20px;background:var(--paper)}
+  .xstat b{display:block;font:700 34px/1.05 Fredoka,Nunito,sans-serif;margin-bottom:4px}
+  .xgrid h3{font-size:22px;font-weight:700;margin-bottom:8px}.xgrid p{font-weight:600;color:#333;margin:0}
+  @media(max-width:720px){.xgrid{grid-template-columns:1fr}}
+  .xstat span{font-weight:700;color:#333;font-size:15px}
+  .xline{position:relative;display:grid;gap:18px;padding-left:34px}
+  .xline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;border-left:3px dashed var(--ink)}
+  .xjob{position:relative;border:var(--line) solid var(--ink);border-radius:22px;padding:20px 22px;background:var(--paper);transition:transform .18s,box-shadow .18s}
+  .xjob:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+  .xjob::before{content:"";position:absolute;left:-31px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+  .xjob.now::before{background:var(--ink)}
+  .xjob .when{display:inline-block;font-weight:800;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+  .xjob.now .when{background:var(--ink);color:var(--paper)}
+  .xjob h3{font-size:22px;font-weight:700}
+  .xjob .role{font-weight:800;color:#555;font-size:15px;margin:2px 0 8px}
+  .xjob p{font-weight:600;color:#333;margin:0}
+  .xcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+  .xbox{border:var(--line) solid var(--ink);border-radius:22px;padding:20px 22px;background:var(--soft)}
+  .xbox h3{font-size:19px;font-weight:700;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{font-size:14px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--paper)}
+  .xbox p{font-weight:600;color:#333;margin:0}
+  @media(max-width:720px){.xstats{grid-template-columns:1fr}.xcols{grid-template-columns:1fr}.xstat b{font-size:34px}}
   #contacto{border-top:var(--line) solid var(--ink)}
   .contact{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
   @media(max-width:760px){.contact{grid-template-columns:1fr;gap:40px}.qrbox{justify-self:center}}
@@ -193,6 +219,7 @@
     <ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#proceso">Cómo trabajo</a></li>
       <li><a href="#contacto" class="cta">¡Hablemos!</a></li>
     </ul>
@@ -322,6 +349,27 @@
   </div>
 </section>
 
+<section id="experiencia">
+  <svg class="spark" style="top:64px;right:10%"><use href="#spark"/></svg>
+  <div class="wrap">
+    <div class="hand eyebrow reveal">Mi experiencia</div>
+    <h2 class="reveal">Más de 10 años creando apps</h2>
+    <p class="lead reveal">Soy ingeniero en Tecnologías de la Información y desde 2015 diseño, desarrollo y pruebo apps para bancos y grandes empresas. Esa misma experiencia es la que pongo en cada proyecto de NUVETH.</p>
+    <div class="rule"></div>
+    <div class="xstats">
+      <div class="xstat reveal"><b>10+</b><span>años desarrollando apps</span></div>
+      <div class="xstat reveal"><b>Bancos y empresas</b><span>apps que usan miles de personas</span></div>
+      <div class="xstat reveal"><b>Diseño · Código · Pruebas</b><span>todo el proceso, en un solo lugar</span></div>
+    </div>
+    <div class="grid xgrid">
+      <div class="card reveal"><h3>Diseño que se entiende</h3><p>Diseño pantallas, páginas y tarjetas pensando en quien las va a usar: claras, bonitas y fáciles de usar desde el celular.</p></div>
+      <div class="card reveal"><h3>Pruebas en todo el proceso</h3><p>Pruebo cada parte mientras la desarrollo, no solo al final, para que todo funcione bien desde el primer día.</p></div>
+      <div class="card reveal"><h3>De la idea a publicarla</h3><p>Te acompaño en todo: entender lo que necesitas, diseñarlo, desarrollarlo y ponerlo en línea o en la App Store.</p></div>
+      <div class="card reveal"><h3>No te dejo solo</h3><p>Después de entregar sigo contigo para ajustes, dudas o lo que tu proyecto necesite para crecer.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="contacto">
   <svg class="circuit hide-sm" style="top:30px;right:0;width:340px;height:90px" viewBox="0 0 340 90"><path d="M340 12H160l-30 30H20"/><circle cx="14" cy="42" r="6" fill="#fff"/><path d="M340 50H220l-28 28h-80"/><circle cx="106" cy="78" r="5" fill="#fff"/></svg>
   <svg class="spark" style="bottom:60px;right:12%"><use href="#spark"/></svg>
@@ -384,6 +432,29 @@
       });
     });
   });
+
+  /* contador de visitas y clicks (sin cookies ni datos personales) */
+  const tk = n => { try { const b = new Blob([JSON.stringify({e:n})], {type:'application/json'}); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/e', b))) fetch('/api/e', {method:'POST', body:b, keepalive:true}); } catch(e){} };
+  (() => {
+    if (location.hostname === 'localhost' || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
+    tk('visita');
+    try { const d = new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); if (localStorage.getItem('nv_day') !== d) { localStorage.setItem('nv_day', d); tk('persona'); } } catch(e){}
+    const seen = new Set();
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); tk('seccion:' + e.target.id); so.unobserve(e.target); } }), { threshold: .35 });
+    document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a,button'); if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (a.closest('nav') && h.startsWith('#') && h.length > 1) tk('nav:' + h.slice(1));
+      else if (a.classList.contains('chip') && h.startsWith('#')) tk('chip:' + h.slice(1));
+      else if (h.includes('wa.me')) tk('whatsapp:' + (a.closest('section,header,nav')?.id || 'inicio'));
+      else if (h.endsWith('.vcf')) tk('contacto');
+      else if (a.classList.contains('filter')) tk('filtro:' + a.dataset.f);
+      else if (a.classList.contains('go')) { try { tk('proyecto:' + new URL(h).hostname.split('.')[0]); } catch(_){} }
+      else if (a.classList.contains('flip')) tk('voltear');
+      else if (h === '#trabajos') tk('nav:trabajos');
+    }, true);
+  })();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));

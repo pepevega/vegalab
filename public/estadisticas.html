@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estadísticas · NUVETH</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#111;--paper:#fff;--soft:#f4f4f2;--mut:#5c5c5c;--ok:#1f9d55}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+.bn b{display:block;font:700 22px Fredoka;letter-spacing:.07em;line-height:1}.bn span{font-size:12px;color:var(--mut)}
+.range{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.range button{border:2.5px solid var(--ink);border-radius:99px;padding:7px 14px;min-height:44px}
+.range button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+main{padding:22px 0 50px}
+.lock{max-width:420px;margin:40px auto;border:3px solid var(--ink);border-radius:24px;padding:24px}
+.lock h1{font-size:28px}.lock p{color:var(--mut);margin:8px 0 16px}
+.lock input{width:100%;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 20px;min-height:46px;font:700 16px Fredoka;width:100%}
+.err{color:#c0262d;min-height:22px;font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.demo{background:#fff4d6;border:2px dashed #c99a2e;border-radius:14px;padding:8px 12px;font-size:14px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:3px solid var(--ink);border-radius:20px;padding:14px 16px}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi b{display:block;font:700 38px/1.05 Fredoka}
+.kpi small{font-size:13px;color:var(--mut)}
+.kpi.dark{background:var(--ink);color:var(--paper)}.kpi.dark span,.kpi.dark small{color:#cfcfcf}
+.box{border:3px solid var(--ink);border-radius:22px;padding:18px;margin-top:16px}
+.box h2{font-size:21px;margin-bottom:4px}.box>p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:2.5px solid var(--ink);padding-top:8px}
+.chart .d{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.chart .v{background:var(--ink);border-radius:5px 5px 0 0;min-height:2px}
+.chart .p{position:absolute;left:22%;right:22%;bottom:0;background:var(--ok);border-radius:4px 4px 0 0}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0}
+.bars .r .t{font-size:15px}.bars .r .n{font:700 16px Fredoka}
+.bars .r .bar{grid-column:1/-1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bars .r .bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.bars .r .bar i.g{background:var(--ok)}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:30px}
+.out{border:2.5px solid var(--ink);border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mark"><svg width="26" height="26" viewBox="0 0 100 100"><path d="M26 70V27l48 46V30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="80" r="8" fill="#111" stroke="#fff" stroke-width="5"/><circle cx="74" cy="20" r="10" fill="#fff"/></svg></div>
+  <div class="bn"><b>NUVETH</b><span>Estadísticas de tu página · solo para ti</span></div>
+  <div class="range" id="range" hidden><button data-d="7" aria-pressed="false">7 días</button><button data-d="30" aria-pressed="true">30 días</button><button data-d="90" aria-pressed="false">90 días</button></div>
+</div></header>
+
+<main class="wrap">
+  <form class="lock" id="lock" hidden>
+    <h1>Tus estadísticas</h1>
+    <p>Escribe tu clave de acceso. Se queda guardada solo en este dispositivo.</p>
+    <input id="key" type="password" autocomplete="current-password" placeholder="Clave de acceso" aria-label="Clave de acceso">
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit">Ver estadísticas</button>
+  </form>
+
+  <div id="dash" hidden>
+    <div class="demo" id="demoNote" hidden>Datos de ejemplo para ver cómo se ve. Los reales aparecen al entrar con tu clave.</div>
+    <div class="top"><h1 id="title">Últimos 30 días</h1><button class="out" id="out">Salir</button></div>
+    <div class="kpis">
+      <div class="kpi dark"><span>Visitas</span><b id="kV">0</b><small>veces que se abrió tu página</small></div>
+      <div class="kpi"><span>Personas</span><b id="kP">0</b><small>visitantes distintos por día</small></div>
+      <div class="kpi"><span>Clicks a WhatsApp</span><b id="kW">0</b><small id="kWr">—</small></div>
+      <div class="kpi"><span>Contactos guardados</span><b id="kC">0</b><small>descargaron tu contacto</small></div>
+    </div>
+    <div class="box"><h2>Visitas por día</h2><p>Negro: visitas · Verde: personas</p><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div>
+    <div class="cols">
+      <div class="box"><h2>¿Hasta dónde llegan?</h2><p>De cada 100 visitas, cuántas ven cada sección</p><div class="bars" id="secs"></div></div>
+      <div class="box"><h2>Botones más usados</h2><p>Clicks en el periodo</p><div class="bars" id="clicks"></div></div>
+    </div>
+    <div class="cols">
+      <div class="box"><h2>Trabajos que más abren</h2><p>Clicks en “Ver sitio” y “Probar la app”</p><div class="bars" id="projs"></div></div>
+      <div class="box"><h2>Filtros de Trabajos</h2><p>Qué tipo de trabajo buscan</p><div class="bars" id="filters"></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">Sin cookies ni datos personales: solo se cuenta cuántas veces pasa cada cosa. “Personas” cuenta cada dispositivo una vez al día. Las visitas de robots no se cuentan.</p>
+  </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SEC={servicios:"Servicios",trabajos:"Trabajos",experiencia:"Experiencia",proceso:"Cómo trabajo",contacto:"Contacto"};
+const NAMES={"nav:servicios":"Menú · Servicios","nav:trabajos":"Ver mis trabajos","nav:experiencia":"Menú · Experiencia","nav:proceso":"Menú · Cómo trabajo","nav:contacto":"¡Hablemos!",
+ "chip:nfc":"Botón · Tarjetas NFC","chip:web":"Botón · Páginas web","chip:apps":"Botón · Aplicaciones","chip:impresion":"Botón · Impresión 3D",
+ "whatsapp:inicio":"WhatsApp · arriba","whatsapp:contacto":"WhatsApp · contacto","contacto":"Guardar mi contacto","voltear":"Voltear tarjetas"};
+const FIL={web:"Páginas web",nfc:"Tarjetas NFC",app:"Aplicaciones","3d":"Impresión 3D",todos:"Todos"};
+const PRO={rocafirmealasnaciones:"Iglesia Roca Firme",firmacarmona:"Despacho Liliana Carmona","lanavaja-demo":"App La Navaja","lalumbre-demo":"App La Lumbre"};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const fmt=n=>Number(n).toLocaleString("es-MX");
+const demo=new URLSearchParams(location.search).has("demo");
+let days=30;
+
+function sample(d){ // datos de ejemplo
+  const rows=[], now=new Date();
+  for(let i=d-1;i>=0;i--){const t=new Date(now-i*864e5).toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"}); const w=Math.round(8+10*Math.abs(Math.sin(i*.7))+(i%7==5?12:0)); const p=Math.round(w*.7);
+    const add=(n,v)=>v>0&&rows.push({day:t,name:n,n:v});
+    add("visita",w);add("persona",p);add("seccion:servicios",Math.round(w*.85));add("seccion:trabajos",Math.round(w*.7));add("seccion:experiencia",Math.round(w*.45));add("seccion:proceso",Math.round(w*.4));add("seccion:contacto",Math.round(w*.33));
+    add("whatsapp:inicio",Math.round(w*.08));add("whatsapp:contacto",Math.round(w*.05));add("contacto",i%3==0?1:0);add("nav:trabajos",Math.round(w*.2));add("chip:nfc",Math.round(w*.1));add("chip:web",Math.round(w*.06));add("voltear",Math.round(w*.15));
+    add("proyecto:lanavaja-demo",Math.round(w*.07));add("proyecto:rocafirmealasnaciones",Math.round(w*.05));add("proyecto:firmacarmona",Math.round(w*.04));add("proyecto:lalumbre-demo",Math.round(w*.03));add("filtro:nfc",Math.round(w*.05));add("filtro:app",Math.round(w*.04));add("filtro:web",Math.round(w*.03));}
+  return {rows};}
+
+async function load(){
+  if(demo){ show(sample(days)); return; }
+  const key=store.get("nv_stats_key"); if(!key){ lock(); return; }
+  try{ const r=await fetch(`/api/stats?days=${days}`,{headers:{authorization:"Bearer "+key},cache:"no-store"});
+    if(r.status===401){ store.set("nv_stats_key",null); lock("Esa clave no es correcta."); return; }
+    show(await r.json());
+  }catch(e){ lock("No se pudo conectar. Intenta de nuevo."); }
+}
+function lock(msg){ $("dash").hidden=true; $("range").hidden=true; $("lock").hidden=false; $("err").textContent=msg||""; }
+function bars(el,items,total,green){
+  el.innerHTML=items.length?items.map(([t,n])=>{const pct=total?Math.min(100,Math.round(n/total*100)):0; const d=document.createElement("div"); d.textContent=t; return `<div class="r"><span class="t">${d.innerHTML}</span><span class="n">${green?pct+"%":fmt(n)}</span><div class="bar"><i class="${green?"g":""}" style="width:${pct}%"></i></div></div>`}).join(""):`<div class="empty">Todavía no hay datos.</div>`;}
+function show(data){
+  $("lock").hidden=true; $("dash").hidden=false; $("range").hidden=false; $("demoNote").hidden=!demo; $("out").hidden=demo;
+  document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===days));
+  $("title").textContent=`Últimos ${days} días`;
+  const tot={}, byDay={};
+  (data.rows||[]).forEach(({day,name,n})=>{tot[name]=(tot[name]||0)+n; (byDay[day]=byDay[day]||{})[name]=n;});
+  const V=tot.visita||0, wa=(tot["whatsapp:inicio"]||0)+(tot["whatsapp:contacto"]||0);
+  $("kV").textContent=fmt(V); $("kP").textContent=fmt(tot.persona||0); $("kW").textContent=fmt(wa); $("kC").textContent=fmt(tot.contacto||0);
+  $("kWr").textContent=V?`${(wa/V*100).toFixed(1)}% de las visitas`:"—";
+  // gráfica por día
+  const list=[]; for(let i=days-1;i>=0;i--){const t=new Date(Date.now()-i*864e5).toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"}); list.push([t,byDay[t]||{}]);}
+  const max=Math.max(1,...list.map(([,d])=>d.visita||0));
+  $("chart").innerHTML=list.map(([t,d])=>`<div class="d" title="${t}: ${d.visita||0} visitas, ${d.persona||0} personas"><div class="v" style="height:${(d.visita||0)/max*100}%"></div><div class="p" style="height:${(d.persona||0)/max*100}%"></div></div>`).join("");
+  const lab=t=>{const [y,m,dd]=t.split("-"); return `${+dd}/${+m}`};
+  $("axis").innerHTML=`<span>${lab(list[0][0])}</span><span>${lab(list[Math.floor(list.length/2)][0])}</span><span>hoy</span>`;
+  bars($("secs"),Object.keys(SEC).map(k=>[SEC[k],tot["seccion:"+k]||0]),V,true);
+  bars($("clicks"),Object.keys(tot).filter(k=>NAMES[k]).map(k=>[NAMES[k],tot[k]]).sort((a,b)=>b[1]-a[1]),Math.max(1,...Object.keys(tot).filter(k=>NAMES[k]).map(k=>tot[k])));
+  const pr=Object.keys(tot).filter(k=>k.startsWith("proyecto:")).map(k=>[PRO[k.slice(9)]||k.slice(9),tot[k]]).sort((a,b)=>b[1]-a[1]);
+  bars($("projs"),pr,Math.max(1,...pr.map(x=>x[1])));
+  const fl=Object.keys(tot).filter(k=>k.startsWith("filtro:")&&k!=="filtro:todos").map(k=>[FIL[k.slice(7)]||k.slice(7),tot[k]]).sort((a,b)=>b[1]-a[1]);
+  bars($("filters"),fl,Math.max(1,...fl.map(x=>x[1])));
+}
+$("lock").addEventListener("submit",e=>{e.preventDefault(); const k=$("key").value.trim(); if(!k){$("err").textContent="Escribe tu clave.";return;} store.set("nv_stats_key",k); $("key").value=""; load();});
+$("range").addEventListener("click",e=>{const b=e.target.closest("[data-d]"); if(b){days=+b.dataset.d; load();}});
+$("out").addEventListener("click",()=>{store.set("nv_stats_key",null); lock();});
+load();
+}
+</script>
+</body>
+</html>
