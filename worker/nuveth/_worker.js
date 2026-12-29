@@ -10,7 +10,7 @@ const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
   json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
   jpeg: "image/jpeg", webp: "image/webp", ico: "image/x-icon", woff2: "font/woff2",
-  vcf: "text/vcard; charset=utf-8", txt: "text/plain; charset=utf-8", webmanifest: "application/manifest+json",
+  vcf: "text/vcard; charset=utf-8", mp4: "video/mp4", txt: "text/plain; charset=utf-8", webmanifest: "application/manifest+json",
 };
 // Solo se cuentan estos eventos
 const EVENT = /^(visita|persona|contacto|voltear|seccion:[a-z]{2,20}|nav:[a-z]{2,20}|chip:[a-z0-9]{2,20}|filtro:[a-z0-9]{2,20}|whatsapp:[a-z]{2,20}|proyecto:[a-z0-9-]{2,40})$/;
@@ -57,6 +57,19 @@ async function stats(req, env, url) {
   } catch (e) { await ensureTable(env.DB); return json({ from, to: today(), rows: [] }); }
 }
 
+// Videos: Safari en iPhone necesita respuestas por rangos (206)
+async function video(req, up) {
+  const buf = await up.arrayBuffer();
+  const size = buf.byteLength;
+  const base = { "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=604800", "x-content-type-options": "nosniff" };
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
+  if (!m) return new Response(req.method === "HEAD" ? null : buf, { status: 200, headers: { ...base, "content-length": String(size) } });
+  let start = m[1] === "" ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+  let end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { ...base, "content-range": "bytes */" + size } });
+  return new Response(req.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers: { ...base, "content-range": "bytes " + start + "-" + end + "/" + size, "content-length": String(end - start + 1) } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -76,11 +89,13 @@ export default {
     let up;
     for (let i = 0; i < 3; i++) {
       try {
-        up = await fetch(ORIGIN + encodeURI(path) + "?v=" + V, { cf: { cacheTtl: ext === "woff2" ? 86400 : 300, cacheEverything: true } });
+        up = await fetch(ORIGIN + encodeURI(path) + "?v=" + V, { cf: { cacheTtl: ext === "woff2" || ext === "mp4" ? 86400 : 300, cacheEverything: true } });
         if (up.ok || up.status === 404) break;
       } catch (_) {}
     }
     if (!up || !up.ok) return new Response("Not found", { status: 404 });
+
+    if (ext === "mp4") return video(req, up);
 
     const h = new Headers({ "content-type": type, "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" });
     h.set("cache-control", ext === "html" || ext === "json" ? "public, max-age=60" : ext === "woff2" ? "public, max-age=604800" : "public, max-age=600");
