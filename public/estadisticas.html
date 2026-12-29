@@ -104,10 +104,10 @@ main{padding:22px 0 50px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const SEC={servicios:"Servicios",trabajos:"Trabajos",experiencia:"Experiencia",proceso:"Cómo trabajo",contacto:"Contacto"};
+const SEC={servicios:"Servicios",cotizador:"Abrió el cotizador",trabajos:"Trabajos",experiencia:"Experiencia",proceso:"Cómo trabajo",contacto:"Contacto"};
 const NAMES={"nav:servicios":"Menú · Servicios","nav:trabajos":"Ver mis trabajos","nav:experiencia":"Menú · Experiencia","nav:proceso":"Menú · Cómo trabajo","nav:contacto":"¡Hablemos!",
  "chip:nfc":"Botón · Tarjetas NFC","chip:web":"Botón · Páginas web","chip:apps":"Botón · Aplicaciones","chip:impresion":"Botón · Impresión 3D",
- "whatsapp:inicio":"WhatsApp · arriba","whatsapp:contacto":"WhatsApp · contacto","contacto":"Guardar mi contacto","voltear":"Voltear tarjetas"};
+ "whatsapp:inicio":"WhatsApp · arriba","whatsapp:contacto":"WhatsApp · contacto","contacto":"Guardar mi contacto","voltear":"Voltear tarjetas","nav:cotizar":"Menú · Cotiza","chip:cotizar":"Cotizar mi proyecto","chip:ajustes":"Precios de ajustes","whatsapp:cotizador":"Envió cotización por WhatsApp","whatsapp:ajustes":"Pidió ajustes por WhatsApp"};
 const FIL={web:"Páginas web",nfc:"Tarjetas NFC",app:"Aplicaciones","3d":"Impresión 3D",todos:"Todos"};
 const PRO={rocafirmealasnaciones:"Iglesia Roca Firme",firmacarmona:"Despacho Liliana Carmona","lanavaja-demo":"App La Navaja","lalumbre-demo":"App La Lumbre"};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -141,7 +141,7 @@ function show(data){
   $("title").textContent=`Últimos ${days} días`;
   const tot={}, byDay={};
   (data.rows||[]).forEach(({day,name,n})=>{tot[name]=(tot[name]||0)+n; (byDay[day]=byDay[day]||{})[name]=n;});
-  const V=tot.visita||0, wa=(tot["whatsapp:inicio"]||0)+(tot["whatsapp:contacto"]||0);
+  const V=tot.visita||0, wa=Object.keys(tot).filter(k=>k.startsWith("whatsapp:")).reduce((a,k)=>a+tot[k],0);
   $("kV").textContent=fmt(V); $("kP").textContent=fmt(tot.persona||0); $("kW").textContent=fmt(wa); $("kC").textContent=fmt(tot.contacto||0);
   $("kWr").textContent=V?`${(wa/V*100).toFixed(1)}% de las visitas`:"—";
   // gráfica por día

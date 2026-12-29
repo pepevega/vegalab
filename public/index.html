@@ -111,6 +111,13 @@
   @media(max-width:720px){.steps{grid-template-columns:1fr;gap:36px}.steps::before{display:none}}
 
   /* contacto */
+  .quote{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:26px;padding:24px 28px}
+  .quote h3{font-size:26px;font-weight:700;line-height:1.1}
+  .quote p{margin:4px 0 0;font-weight:600;color:#d6d6d6}
+  .quote .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .quote .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .quote .btn.ghost{background:transparent;color:var(--paper)}
+  .quote .btn:hover{box-shadow:4px 4px 0 #777}
   /* experiencia */
   #experiencia{border-top:var(--line) solid var(--ink)}
   .xstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
@@ -221,6 +228,7 @@
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a href="cotizar.html">Cotiza</a></li>
       <li><a href="#contacto" class="cta">¡Hablemos!</a></li>
     </ul>
   </div>
@@ -314,6 +322,7 @@
         <ul><li>Prototipos</li><li>Piezas a la medida</li><li>Personalizados</li></ul>
       </article>
     </div>
+    <div class="quote reveal"><div><h3>¿Cuánto cuesta?</h3><p>Cotiza tu proyecto en 1 minuto y te mando el precio por WhatsApp.</p></div><div class="acts"><a class="btn" href="cotizar.html#cotizar">Cotizar mi proyecto</a><a class="btn ghost" href="cotizar.html#ajustes">Precios de ajustes</a></div></div>
   </div>
 </section>
 
@@ -445,7 +454,8 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a,button'); if (!a) return;
       const h = a.getAttribute('href') || '';
-      if (a.closest('nav') && h.startsWith('#') && h.length > 1) tk('nav:' + h.slice(1));
+      if (h.startsWith('cotizar.html')) tk(a.closest('nav') ? 'nav:cotizar' : (h.includes('ajustes') ? 'chip:ajustes' : 'chip:cotizar'));
+      else if (a.closest('nav') && h.startsWith('#') && h.length > 1) tk('nav:' + h.slice(1));
       else if (a.classList.contains('chip') && h.startsWith('#')) tk('chip:' + h.slice(1));
       else if (h.includes('wa.me')) tk('whatsapp:' + (a.closest('section,header,nav')?.id || 'inicio'));
       else if (h.endsWith('.vcf')) tk('contacto');

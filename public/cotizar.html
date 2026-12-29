@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotiza tu proyecto · NUVETH</title>
+<meta name="description" content="Cotiza en 1 minuto tu página web, tarjetas NFC o app con NUVETH, y consulta los precios de ajustes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#f4f4f2;--card:#fff;--mut:#5f5f5f;--line:#111;--ok:#1f9d55;--wa:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.08}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.mark{width:44px;height:44px;border-radius:13px;background:#111;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--line)}
+.bn b{display:block;font:700 24px Fredoka;letter-spacing:.07em;line-height:1}.bn span{font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
+.home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.pill{color:inherit;text-decoration:none;margin-left:auto;font-size:13px;border:2.5px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--soft)}
+.tabs{display:flex;gap:8px;padding:16px 0 0}
+.tab{border:3px solid var(--line);border-radius:99px;padding:10px 18px;font:700 16px Fredoka;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.intro{padding:18px 0 6px}
+.intro .h{font:700 34px/1.05 Fredoka}
+.intro p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.hand{font:700 24px Caveat;color:var(--mut)}
+</style>
+<header><div class="wrap">
+  <a class="home" href="/" aria-label="Volver a NUVETH"><div class="mark"><svg width="28" height="28" viewBox="0 0 100 100"><path d="M26 70V27l48 46V30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="80" r="8" fill="#111" stroke="#fff" stroke-width="5"/><circle cx="74" cy="20" r="10" fill="#fff"/></svg></div>
+  <div class="bn"><b>NUVETH</b><span>From nothing, into something</span></div></a>
+  <a class="pill" href="/">← Volver a la página</a>
+</div></header>
+
+<main class="wrap">
+  <div class="intro"><span class="hand">Sin compromiso</span><div class="h" id="introH">Cotiza tu proyecto en 1 minuto</div><p id="introP">Elige lo que necesitas y te damos un precio estimado. El precio final lo confirmamos por WhatsApp.</p></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-cot" aria-selected="true">Cotizador</button><button class="tab" role="tab" id="t-man" aria-selected="false">Precios de ajustes</button></div>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding:20px 0 40px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.step{border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:16px;background:var(--card)}
+.step>h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.step>h2 i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:16px;flex:none}
+.step>p{margin:4px 0 12px 42px;color:var(--mut);font-size:14.5px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+.ch{display:flex;gap:12px;align-items:center;text-align:left;border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;min-height:64px;background:var(--bg);transition:transform .12s}
+.ch:active{transform:scale(.98)}
+.ch .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ch .ic svg{width:22px;height:22px}
+.ch b{display:block;font:600 16.5px Fredoka}.ch small{display:block;color:var(--mut);font-size:13.5px;line-height:1.3}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ch[aria-pressed=true] small{color:inherit;opacity:.75}.ch[aria-pressed=true] .ic{background:rgba(127,127,127,.25)}
+.ch .pr{margin-left:auto;font:700 15px Fredoka;white-space:nowrap;text-align:right}
+.blk{border-top:2px dashed color-mix(in srgb,var(--line) 30%,transparent);padding-top:14px;margin-top:14px}
+.blk:first-of-type{border:0;padding-top:0;margin-top:0}
+.blk h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.row .l small{display:block;color:var(--mut);font-size:13.5px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:14px;border:2.5px solid var(--line);font:700 20px Fredoka}
+.qty output{min-width:38px;text-align:center;font:700 20px Fredoka}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2.5px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tip{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mut);margin-top:10px}
+.save{display:none;margin-top:12px;border:3px solid var(--ok);border-radius:16px;padding:12px 14px;align-items:center;gap:12px;flex-wrap:wrap}
+.save.on{display:flex}.save b{font:600 17px Fredoka}.save small{display:block;color:var(--mut)}
+.save button{margin-left:auto;background:var(--ok);color:#fff;border-radius:99px;padding:10px 16px;min-height:44px;font:700 15px Fredoka}
+.empty{color:var(--mut);font-size:14.5px}
+/* resumen */
+.sum{position:sticky;top:14px;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.sum .top{background:#111;color:#fff;padding:16px 18px}
+.sum .top>span{font-size:13px;opacity:.75}
+.sum .big{font:700 44px/1 Fredoka;margin-top:4px}
+.sum .big small{font-size:18px;opacity:.8;margin-right:4px}
+.sum .mo{margin-top:6px;font-size:15px;opacity:.9}
+.sum ul{list-style:none;margin:0;padding:8px 18px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 20%,transparent);font-size:15px}
+.sum li:last-child{border:0}.sum li span:last-child{font-family:Fredoka;white-space:nowrap}
+.sum li small{display:block;color:var(--mut);font-size:12.5px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px 12px}
+.facts div{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut)}.facts b{display:block;color:var(--ink);font:600 16px Fredoka}
+.msg{margin:0 18px;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:13px;white-space:pre-wrap;max-height:180px;overflow:auto;font-family:ui-monospace,monospace;font-weight:500}
+.acts{display:grid;gap:8px;padding:12px 18px 16px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font:700 17px Fredoka;padding:14px;border-radius:16px;min-height:48px}
+.cp{border:2.5px solid var(--line);border-radius:14px;padding:10px;min-height:44px}
+.fine{padding:0 18px 16px;font-size:12.5px;color:var(--mut)}
+</style>
+<section id="p-cot" class="grid">
+  <div>
+    <div class="step"><h2><i>1</i>¿Qué necesitas?</h2><p>Puedes elegir varios.</p><div class="svc" id="svc"></div></div>
+    <div class="step"><h2><i>2</i>Ajusta los detalles</h2><p>Solo de lo que elegiste.</p><div id="det"><div class="empty">Elige al menos un servicio arriba.</div></div>
+      <div class="save" id="save"></div></div>
+      </div>
+  <aside class="sum" aria-live="polite">
+    <div class="top"><span>Tu proyecto</span><div class="big"><small>desde</small><span id="tot">$0</span></div><div class="mo" id="mo"></div></div>
+    <ul id="lines"><li><span class="empty">Aún no eliges nada</span><span></span></li></ul>
+    <div class="facts"><div>Anticipo para empezar<b id="ant">—</b></div><div>Entrega estimada<b id="time">—</b></div></div>
+    <div class="msg" id="msg">Aquí verás el mensaje que te llega por WhatsApp.</div>
+    <div class="acts"><a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg>Enviar cotización por WhatsApp</a><button class="cp" id="cp">Copiar mensaje</button></div>
+    <div class="fine">Precios estimados en MXN. El precio final se confirma por WhatsApp según tu proyecto.</div>
+  </aside>
+</section>
+
+<style>
+#p-man{padding:20px 0 40px}
+#p-man .rules{margin-top:0}
+.bill{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:3px solid var(--line);border-radius:22px;padding:18px;background:var(--card);display:flex;flex-direction:column}
+.plan.pop{background:#111;color:#fff;border-color:#111}
+.plan .tg{align-self:flex-start;font-size:12.5px;border:2px solid currentColor;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.plan h3{font-size:24px}
+.plan .p{font:700 40px/1 Fredoka;margin:10px 0 2px}.plan .p small{font-size:16px;opacity:.75}
+.plan .s{font-size:13.5px;opacity:.75;min-height:20px}
+.plan ul{list-style:none;padding:0;margin:14px 0 0}
+.plan li{display:flex;gap:10px;padding:7px 0;font-size:15px;border-top:2px dashed color-mix(in srgb,currentColor 18%,transparent)}
+.plan li:before{content:"";width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan li.no{opacity:.45}.plan li.no:before{background:#9a9a9a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M7 12h10'/%3E%3C/svg%3E") center/12px no-repeat}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--soft);border-radius:18px;padding:14px 16px}
+.rules h3{font-size:17px;margin-bottom:6px}.rules p{margin:0;color:var(--mut);font-size:14.5px}
+.adj{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent)}.adj:first-child{border:0}
+.adj .tx{flex:1}.adj b{display:block;font:600 16px Fredoka}.adj small{display:block;color:var(--mut);font-size:13.5px}
+.adj .pr{font:700 16px Fredoka;white-space:nowrap}
+@media(max-width:560px){.adj{flex-wrap:wrap}.adj .tx{flex:1 1 100%}.adj .pr{margin-right:auto}}
+.grp{font:700 13px Nunito;color:var(--mut);margin:14px 0 2px;letter-spacing:.02em}
+#p-man .grid{padding:0}
+.nfcbox{margin-top:14px;border:3px solid var(--line);border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+@media(max-width:600px){.nfcbox{grid-template-columns:minmax(0,1fr)}}
+.nfcbox .ic{width:54px;height:54px;border-radius:16px;background:#111;display:grid;place-items:center}
+.nfcbox b{font:600 18px Fredoka;display:block}.nfcbox small{color:var(--mut)}
+.nfcbox .pr{font:700 24px Fredoka;white-space:nowrap}
+</style>
+<section id="p-man" hidden>
+  <div class="grid">
+    <div>
+      <div class="step"><h2><i>✓</i>¿Qué quieres cambiar?</h2><p>Precio fijo por cada ajuste. Agrega los que necesites.</p><div id="adj"></div></div>
+      <div class="rules">
+        <div><h3>¿Qué es un ajuste?</h3><p>Un cambio a algo que ya tienes: tu página, tu app o tus tarjetas NFC. Si no sabes cuál es el tuyo, mándanos tu cambio y te decimos. Algo nuevo, como una función de la app, se cotiza aparte.</p></div>
+        <div><h3>Tiempo de entrega</h3><p>De 24 a 48 horas. ¿Lo necesitas hoy mismo? El servicio urgente cuesta 50% más.</p></div>
+        <div><h3>Ajustes de tarjetas NFC</h3><p>El ajuste de $100 es solo para cambiar la acción del NFC (lo que abre al acercar el cel). Cambiar el QR, los datos impresos o reimprimir se cobra al precio completo de la tarjeta.</p></div>
+        <div><h3>Tú eliges cómo pagar</h3><p>Por ajuste, sin compromiso, o con un plan mensual si cambias cosas seguido. Tu dominio queda a tu nombre y se paga aparte.</p></div>
+      </div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <div class="top"><span>Tus ajustes</span><div class="big"><span id="atot">$0</span></div><div class="mo" id="amo"></div></div>
+      <ul id="alines"><li><span class="empty">Aún no agregas ajustes</span><span></span></li></ul>
+      <div class="row" style="padding:0 18px 12px;margin:0"><div class="l">¿Lo necesitas hoy?<small>Urgente: +50%</small></div><div class="seg"><button data-urg="1" aria-pressed="false">Sí</button><button data-urg="0" aria-pressed="true">No</button></div></div>
+      <div class="msg" id="amsg">Aquí verás el mensaje que te llega por WhatsApp.</div>
+      <div class="acts"><a class="wa" id="awa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg>Pedir ajustes por WhatsApp</a></div>
+      <div class="fine">Precios fijos en MXN por ajuste.</div>
+    </aside>
+  </div>
+
+  <div class="ph" style="margin-top:34px"><span class="hand">¿Haces cambios seguido?</span><h2 style="font-size:30px">Planes de ajustes</h2><p style="color:var(--mut);margin:6px 0 14px;max-width:62ch">En lugar de pagar cada ajuste, paga una cuota fija al mes con ajustes incluidos. Para tu página o tu app.</p></div>
+  <div class="bill"><b class="f" style="font-size:18px">Cobro:</b><div class="seg"><button data-bill="m" aria-pressed="true">Mensual</button><button data-bill="a" aria-pressed="false">Anual · 12 meses al precio de 10</button></div></div>
+  <div class="plans" id="plans"></div>
+  <div class="tip" style="margin-top:14px">Mínimo 3 meses. Los ajustes que no uses en el mes no se acumulan. Cambiar el QR o reimprimir tarjetas no entra en los planes: se cobra al precio de la tarjeta.</div>
+</section>
+</main>
+<style>
+#mbar{display:none}
+@media(max-width:860px){#mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:#111;color:#fff;border-radius:18px;padding:10px 12px 10px 16px;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#mbar b{font:700 22px Fredoka;line-height:1}#mbar small{display:block;font-size:12px;opacity:.75}#mbar button{margin-left:auto;background:#fff;color:#111;border-radius:99px;padding:10px 16px;min-height:44px;font:700 15px Fredoka}
+body{padding-bottom:84px}}
+</style>
+<div id="mbar"><div><small id="mbL">Tu proyecto · desde</small><b id="mbT">$0</b></div><button id="mbB">Ver resumen</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const mx=n=>"$"+Math.round(n).toLocaleString("es-MX");
+const WA="525537839113";
+const IC={
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 6.8h.01M10 6.8h.01"/></svg>',
+ nfc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M14.5 10a3 3 0 0 1 0 4M17 8.5a6 6 0 0 1 0 7"/></svg>',
+ pvc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10.5h6M7 13.5h4"/></svg>',
+ app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'};
+const SVC=[
+ {id:"web",n:"Página web",d:"Para tu negocio o marca",from:3000},
+ {id:"nfc",n:"Tarjetas NFC",d:"Con tu diseño, acercas el cel y listo",from:350},
+ {id:"pvc",n:"Tarjetas sin NFC",d:"PVC con tu diseño, por paquete",from:900},
+ {id:"app",n:"Aplicación",d:"Citas, pedidos o catálogo",from:6000}];
+const WEB={inf:{n:"Página informativa",d:"Hasta 5 secciones",p:3000,t:7},com:{n:"Página completa",d:"Hasta 10 secciones, galería y eventos",p:5500,t:14}};
+const PVC=[{q:10,p:900},{q:25,p:1900},{q:50,p:3400}];
+const APP={citas:{n:"App de citas",d:"Agenda + recordatorios",p:6000},pedidos:{n:"App de pedidos",d:"Menú + carrito por WhatsApp",p:6000},lealtad:{n:"Catálogo + lealtad",d:"Productos y sellos",p:6000},custom:{n:"Con sistema propio",d:"Panel, usuarios, base de datos",p:null}};
+const ADJ=[
+ {g:"Página o app",id:"peq",n:"Ajuste pequeño",d:"Un texto, precio u horario, hasta 5 fotos, o agregar un producto o servicio",p:100},
+ {g:"Página o app",id:"med",n:"Ajuste mediano",d:"Una promo o aviso, actualizar todo el menú o catálogo, o cambiar colores y tipografía",p:250},
+ {g:"Página o app",id:"secc",n:"Sección nueva",d:"Diseño y contenido de una sección completa",p:400},
+ {g:"Tarjetas NFC",id:"nfc",n:"Cambiar la acción de tu tarjeta NFC",d:"Lo que abre al acercar el cel: tu contacto, WhatsApp, página o redes. Sin reimprimir.",p:100},
+];
+
+
+let S={sel:{},web:"inf",webx:0,nfc:2,pvc:0,app:"citas",pkg:"",tab:"cot",adj:{},urg:false,bill:"m"};
+const PLANS=[
+ {id:"basico",n:"Básico",p:199,s:"Para cambios de vez en cuando",v:"Equivale a $400 en ajustes sueltos",f:[["3 ajustes pequeños al mes",1],["1 cambio de acción NFC al mes",1],["Respuesta en 48 h",1],["Ajustes medianos",0],["Sección nueva",0]]},
+ {id:"negocio",n:"Negocio",p:399,s:"El más elegido",pop:1,v:"Equivale a más de $1,100 en ajustes sueltos",f:[["6 ajustes pequeños al mes",1],["1 ajuste mediano al mes",1],["3 cambios de acción NFC al mes",1],["Respuesta en 24 h",1],["Sección nueva",0]]},
+ {id:"pro",n:"Pro",p:699,s:"Para negocios que cambian seguido",v:"Sin contar cuántos ajustes pides",f:[["Ajustes pequeños sin límite (razonables)",1],["2 ajustes medianos al mes",1],["Cambios de acción NFC sin límite",1],["1 sección nueva cada 3 meses",1],["Respuesta el mismo día",1]]}];
+const hot=window.claude?.hot;
+function boot(d){ if(d&&d.sel)S=Object.assign(S,d); render(); }
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+const tk=n=>{try{if(location.hostname==="localhost")return;const b=new Blob([JSON.stringify({e:n})],{type:"application/json"});if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/e",b)))fetch("/api/e",{method:"POST",body:b,keepalive:true});}catch(e){}};
+tk("seccion:cotizador");
+const fromHash=()=>{ if(location.hash==="#ajustes"){S.tab="man";render();} else if(location.hash==="#cotizar"){S.tab="cot";render();} };
+fromHash(); addEventListener("hashchange",fromHash);
+hot?.snapshot?.(()=>S);
+
+function pkgOf(){ // detecta si conviene un paquete
+  if(S.sel.web&&S.sel.nfc&&S.web==="inf"&&S.nfc>=2) return {id:"basico",n:"Paquete Básico",inc:"Página informativa + 2 tarjetas NFC",base:3500,cards:2};
+  if(S.sel.web&&S.sel.nfc&&S.web==="com"&&S.nfc>=4) return {id:"completo",n:"Paquete Completo",inc:"Página completa + 4 tarjetas NFC + 2 ajustes gratis",base:6500,cards:4};
+  return null;}
+function nfcUnit(q){return q>=3?300:350}
+function calc(){
+  const L=[]; let tot=0, days=0, custom=false;
+  const pk=pkgOf(), usePk=pk&&S.pkg===pk.id;
+  if(usePk){ L.push([pk.n,pk.inc,pk.base]); tot+=pk.base; days=Math.max(days,WEB[S.web].t);
+    const extra=S.nfc-pk.cards; if(extra>0){L.push([`${extra} tarjeta${extra>1?"s":""} NFC extra`,`${mx(300)} c/u`,extra*300]); tot+=extra*300;}
+    if(S.webx){L.push([`${S.webx} sección${S.webx>1?"es":""} extra`,`${mx(400)} c/u`,S.webx*400]); tot+=S.webx*400;}
+  } else {
+    if(S.sel.web){const w=WEB[S.web]; L.push([w.n,w.d,w.p]); tot+=w.p; days=Math.max(days,w.t);
+      if(S.webx){L.push([`${S.webx} sección${S.webx>1?"es":""} extra`,`${mx(400)} c/u`,S.webx*400]); tot+=S.webx*400;}}
+    if(S.sel.nfc){const u=nfcUnit(S.nfc); L.push([`${S.nfc} tarjeta${S.nfc>1?"s":""} NFC`,`${mx(u)} c/u${S.nfc>=3?" (precio por 3 o más)":""}`,u*S.nfc]); tot+=u*S.nfc; days=Math.max(days,5);}
+  }
+  if(S.sel.pvc){const p=PVC[S.pvc]; L.push([`${p.q} tarjetas sin NFC`,`PVC con tu diseño`,p.p]); tot+=p.p; days=Math.max(days,5);}
+  if(S.sel.app){const a=APP[S.app]; if(a.p==null){custom=true; L.push([a.n,a.d,null]);} else {L.push([a.n,a.d,a.p]); tot+=a.p; days=Math.max(days,21);}}
+  return {L,tot,days,custom,mo:0,usePk,pk};
+}
+function svcHTML(){return SVC.map(s=>`<button class="ch" aria-pressed="${!!S.sel[s.id]}" data-svc="${s.id}"><span class="ic">${IC[s.id]}</span><span><b>${s.n}</b><small>${s.d}</small></span><span class="pr">desde<br>${mx(s.from)}</span></button>`).join("")}
+function detHTML(){
+  const b=[];
+  if(S.sel.web) b.push(`<div class="blk"><h3>Página web</h3><div class="seg">${Object.entries(WEB).map(([k,w])=>`<button data-web="${k}" aria-pressed="${S.web===k}">${w.n} · desde ${mx(w.p)}</button>`).join("")}</div>
+    <div class="row"><div class="l">Secciones extra<small>${mx(400)} cada una</small></div><div class="qty"><button data-q="webx|-1" aria-label="Menos secciones">−</button><output>${S.webx}</output><button data-q="webx|1" aria-label="Más secciones">+</button></div></div></div>`);
+  if(S.sel.nfc) b.push(`<div class="blk"><h3>Tarjetas NFC</h3><div class="row"><div class="l">¿Cuántas?<small>${mx(350)} c/u · ${mx(300)} c/u desde 3</small></div><div class="qty"><button data-q="nfc|-1" aria-label="Menos tarjetas">−</button><output>${S.nfc}</output><button data-q="nfc|1" aria-label="Más tarjetas">+</button></div></div>
+    ${S.nfc<3?`<div class="tip">Si pides 3 o más, cada una te sale en ${mx(300)}.</div>`:""}</div>`);
+  if(S.sel.pvc) b.push(`<div class="blk"><h3>Tarjetas sin NFC</h3><div class="seg">${PVC.map((p,i)=>`<button data-pvc="${i}" aria-pressed="${S.pvc===i}">${p.q} por ${mx(p.p)}</button>`).join("")}</div><div class="tip">Misma calidad PVC, sin chip. Ideales para repartir junto con tus tarjetas NFC.</div></div>`);
+  if(S.sel.app) b.push(`<div class="blk"><h3>Aplicación</h3><div class="seg">${Object.entries(APP).map(([k,a])=>`<button data-app="${k}" aria-pressed="${S.app===k}">${a.n} · ${a.p?"desde "+mx(a.p):"a cotizar"}</button>`).join("")}</div><div class="tip">Se instala en iPhone y Android desde un link. Mira las demos: lanavaja-demo.pages.dev y lalumbre-demo.pages.dev</div></div>`);
+  return b.length?b.join(""):`<div class="empty">Elige al menos un servicio arriba.</div>`;
+}
+function plansHTML(){
+  return PLANS.map(p=>{const pr=S.bill==="a"?p.p*10:p.p; return `<div class="plan${p.pop?" pop":""}">${p.pop?'<span class="tg">El más elegido</span>':""}<h3>${p.n}</h3><div class="p">${mx(pr)}<small>/${S.bill==="a"?"año":"mes"}</small></div><div class="s">${S.bill==="a"?`Ahorras ${mx(p.p*2)} al año`:p.v}</div><ul>${p.f.map(([t,ok])=>`<li class="${ok?"":"no"}">${t}</li>`).join("")}</ul></div>`}).join("");}
+function renderAdj(){
+  let g="", h="";
+  ADJ.forEach(a=>{ if(a.g!==g){g=a.g; h+=`<div class="grp">${g}</div>`;} const q=S.adj[a.id]||0;
+    h+=`<div class="adj"><div class="tx"><b>${a.n}</b><small>${a.d}</small></div><span class="pr">${mx(a.p)}</span><div class="qty"><button data-aq="${a.id}|-1" aria-label="Quitar">−</button><output>${q}</output><button data-aq="${a.id}|1" aria-label="Agregar">+</button></div></div>`;});
+  h+=`<div class="adj"><div class="tx"><b>Cambiar el QR o reimprimir la tarjeta</b><small>El QR va impreso, así que se hace una tarjeta nueva: se cobra el precio completo.</small></div><span class="pr" style="text-align:right">${mx(350)} c/u<br><small style="font:700 12px Nunito;color:var(--mut)">${mx(300)} desde 3</small></span></div>`;
+  h+=`<div class="grp">Otros</div><div class="adj"><div class="tx"><b>Nueva función en tu app</b><small>Por ejemplo pagos, usuarios o notificaciones</small></div><span class="pr">a cotizar</span></div>`;
+  $("adj").innerHTML=h;
+  const L=ADJ.filter(a=>S.adj[a.id]).map(a=>[a,S.adj[a.id]]); let sub=L.reduce((t,[a,q])=>t+a.p*q,0); const tot=S.urg?sub*1.5:sub;
+  $("alines").innerHTML=L.length?L.map(([a,q])=>`<li><span>${q} × ${a.n}<small>${mx(a.p)} c/u</small></span><span>${mx(a.p*q)}</span></li>`).join("")+(S.urg?`<li><span>Urgente (hoy mismo)<small>+50%</small></span><span>${mx(sub*.5)}</span></li>`:""):`<li><span class="empty">Aún no agregas ajustes</span><span></span></li>`;
+  $("plans").innerHTML=plansHTML(); $$("[data-bill]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.bill===S.bill));
+  const best=sub>=399?PLANS[1]:sub>=199?PLANS[0]:null;
+  $("atot").textContent=mx(tot); $("amo").textContent=L.length?(S.urg?"Listo hoy mismo":"Listo en 24 a 48 horas")+(best?` · Si los pides cada mes, te conviene el plan ${best.n} (${mx(best.p)}/mes)`:""):"";
+  $$("[data-urg]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.urg==="1")===S.urg));
+  const msg=L.length?["Hola José Luis, necesito estos ajustes:","",...L.map(([a,q])=>`• ${q} × ${a.n} — ${mx(a.p*q)}`),S.urg?"• Urgente (hoy mismo) — +50%":null,"",`Total: ${mx(tot)}`].filter(x=>x!==null).join("\n"):"";
+  $("amsg").textContent=msg||"Aquí verás el mensaje que te llega por WhatsApp."; $("awa").href=msg?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#"; $("awa").style.opacity=msg?1:.5;
+}
+function mbar(){ const man=S.tab==="man"; $("mbL").textContent=man?"Tus ajustes":"Tu proyecto · desde"; $("mbT").textContent=man?$("atot").textContent:$("tot").textContent; }
+function render(){
+  $("t-cot").setAttribute("aria-selected",S.tab==="cot"); $("t-man").setAttribute("aria-selected",S.tab==="man");
+  $("p-cot").hidden=S.tab!=="cot"; $("p-man").hidden=S.tab!=="man";
+  $("introH").textContent=S.tab==="cot"?"Cotiza tu proyecto en 1 minuto":"Precios de ajustes";
+  $("introP").textContent=S.tab==="cot"?"Elige lo que necesitas y te damos un precio estimado. El precio final lo confirmamos por WhatsApp.":"¿Ya tienes tu página, app o tarjetas? Paga cada ajuste con precio fijo, o elige un plan si haces cambios seguido.";
+  $("svc").innerHTML=svcHTML(); $("det").innerHTML=detHTML(); renderAdj();
+  const c=calc(), pk=c.pk, sv=$("save");
+  if(pk&&!c.usePk){ const sep=(WEB[S.web].p+nfcUnit(S.nfc)*S.nfc)-(pk.base+(S.nfc-pk.cards)*300); sv.className="save on"; sv.innerHTML=`<div><b>Te conviene el ${pk.n}</b><small>${pk.inc}. Ahorras ${mx(sep)}${pk.id==="completo"?" + 2 ajustes gratis":""}.</small></div><button data-pkg="${pk.id}">Usar paquete</button>`; }
+  else if(c.usePk){ sv.className="save on"; sv.innerHTML=`<div><b>✓ ${pk.n} aplicado</b><small>${pk.inc}</small></div><button data-pkg="" style="background:transparent;color:inherit;border:2.5px solid var(--line)">Quitar</button>`; }
+  else { sv.className="save"; }
+  $("lines").innerHTML=c.L.length?c.L.map(([n,d,p])=>`<li><span>${n}<small>${d}</small></span><span>${p==null?"a cotizar":"desde "+mx(p)}</span></li>`).join(""):`<li><span class="empty">Aún no eliges nada</span><span></span></li>`;
+  $("tot").textContent=mx(c.tot)+(c.custom?" +":"");
+  $("mo").textContent=c.usePk&&pk.id==="completo"?"Incluye 2 ajustes gratis":"";
+  $("ant").textContent=c.tot?mx(c.tot/2):"—";
+  $("time").textContent=c.days?(c.days<=5?"3 a 5 días":c.days<=7?"5 a 7 días":c.days<=14?"10 a 14 días":"3 a 4 semanas"):"—";
+  const msg=c.L.length?["Hola José Luis, quiero cotizar con NUVETH:","",...c.L.map(([n,d,p])=>`• ${n} — ${p==null?"a cotizar":"desde "+mx(p)}`),"",`Total estimado: desde ${mx(c.tot)}${c.custom?" + app a cotizar":""}`].filter(x=>x!==null).join("\n"):"";
+  $("msg").textContent=msg||"Aquí verás el mensaje que te llega por WhatsApp.";
+  $("wa").href=msg?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#";
+  $("wa").style.opacity=msg?1:.5;
+  mbar();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a"); if(!t)return;
+  const d=t.dataset;
+  if(t.id==="t-cot"||t.id==="t-man"){S.tab=t.id==="t-cot"?"cot":"man"; try{history.replaceState(null,"",S.tab==="man"?"#ajustes":"#cotizar")}catch(_){}}
+  else if(d.go){S.tab=d.go; scrollTo({top:0,behavior:"smooth"});}
+  else if(d.svc){S.sel[d.svc]=!S.sel[d.svc]; }
+  else if(d.web){S.web=d.web;}
+  else if(d.q){const [k,v]=d.q.split("|"); const min=k==="nfc"?1:0; S[k]=Math.max(min,Math.min(k==="nfc"?100:10,S[k]+ +v));}
+  else if(d.pvc!==undefined){S.pvc=+d.pvc;}
+  else if(d.app){S.app=d.app;}
+  else if(d.aq){const [k,v]=d.aq.split("|"); S.adj[k]=Math.max(0,Math.min(20,(S.adj[k]||0)+ +v));}
+  else if(d.urg!==undefined){S.urg=d.urg==="1";}
+  else if(d.bill){S.bill=d.bill;}
+  else if(d.pkg!==undefined){S.pkg=d.pkg;}
+  else if(t.id==="mbB"){ document.querySelector(S.tab==="man"?"#p-man .sum":"#p-cot .sum").scrollIntoView({behavior:"smooth",block:"start"}); return;}
+  else if(t.id==="cp"){const m=$("msg").textContent; navigator.clipboard?.writeText(m).then(()=>{t.textContent="¡Copiado!";setTimeout(()=>t.textContent="Copiar mensaje",1500)}).catch(()=>{t.textContent="No se pudo copiar"}); return;}
+  else if(t.id==="wa"||t.id==="awa"){ if(t.getAttribute("href")==="#"){e.preventDefault();} else tk(t.id==="wa"?"whatsapp:cotizador":"whatsapp:ajustes"); return;}
+  else return;
+  render();
+});
+}
+</script>
+</body>
+</html>
