@@ -201,10 +201,10 @@ const IC={
 const SVC=[
  {id:"web",n:"Página web",d:"Para tu negocio o marca",from:3000},
  {id:"nfc",n:"Tarjetas NFC",d:"Con tu diseño, acercas el cel y listo",from:350},
- {id:"pvc",n:"Tarjetas sin NFC",d:"PVC con tu diseño, por paquete",from:1200},
+ {id:"pvc",n:"Tarjetas sin NFC",d:"PVC con tu diseño, por paquete",from:1500},
  {id:"app",n:"Aplicación",d:"Citas, pedidos o catálogo",from:6000}];
 const WEB={inf:{n:"Página informativa",d:"Hasta 5 secciones",p:3000,t:7},com:{n:"Página completa",d:"Hasta 10 secciones, galería y eventos",p:5500,t:14}};
-const PVC=[{q:10,p:1200},{q:25,p:2500},{q:50,p:4500}];
+const PVC=[{q:10,p:1500},{q:25,p:3375},{q:50,p:6000}];
 const APP={citas:{n:"App de citas",d:"Agenda + recordatorios",p:6000},pedidos:{n:"App de pedidos",d:"Menú + carrito por WhatsApp",p:6000},lealtad:{n:"Catálogo + lealtad",d:"Productos y sellos",p:6000},custom:{n:"Con sistema propio",d:"Panel, usuarios, base de datos",p:null}};
 const ADJ=[
  {g:"Página o app",id:"peq",n:"Ajuste pequeño",d:"Un texto, precio u horario, hasta 5 fotos, o agregar un producto o servicio",p:100},
@@ -244,7 +244,7 @@ function calc(){
       if(S.webx){L.push([`${S.webx} sección${S.webx>1?"es":""} extra`,`${mx(400)} c/u`,S.webx*400]); tot+=S.webx*400;}}
     if(S.sel.nfc){const u=nfcUnit(S.nfc); L.push([`${S.nfc} tarjeta${S.nfc>1?"s":""} NFC`,`${mx(u)} c/u${S.nfc>=3?" (precio por 3 o más)":""}`,u*S.nfc]); tot+=u*S.nfc; days=Math.max(days,5);}
   }
-  if(S.sel.pvc){const p=PVC[S.pvc]; L.push([`${p.q} tarjetas sin NFC`,`PVC con tu diseño`,p.p]); tot+=p.p; days=Math.max(days,5);}
+  if(S.sel.pvc){const p=PVC[S.pvc]; L.push([`${p.q} tarjetas sin NFC`,`${mx(p.p/p.q)} c/u · PVC con tu diseño`,p.p]); tot+=p.p; days=Math.max(days,5);}
   if(S.sel.app){const a=APP[S.app]; if(a.p==null){custom=true; L.push([a.n,a.d,null]);} else {L.push([a.n,a.d,a.p]); tot+=a.p; days=Math.max(days,21);}}
   return {L,tot,days,custom,mo:0,usePk,pk};
 }
@@ -255,7 +255,7 @@ function detHTML(){
     <div class="row"><div class="l">Secciones extra<small>${mx(400)} cada una</small></div><div class="qty"><button data-q="webx|-1" aria-label="Menos secciones">−</button><output>${S.webx}</output><button data-q="webx|1" aria-label="Más secciones">+</button></div></div></div>`);
   if(S.sel.nfc) b.push(`<div class="blk"><h3>Tarjetas NFC</h3><div class="row"><div class="l">¿Cuántas?<small>${mx(350)} c/u · ${mx(300)} c/u desde 3</small></div><div class="qty"><button data-q="nfc|-1" aria-label="Menos tarjetas">−</button><output>${S.nfc}</output><button data-q="nfc|1" aria-label="Más tarjetas">+</button></div></div>
     ${S.nfc<3?`<div class="tip">Si pides 3 o más, cada una te sale en ${mx(300)}.</div>`:""}</div>`);
-  if(S.sel.pvc) b.push(`<div class="blk"><h3>Tarjetas sin NFC</h3><div class="seg">${PVC.map((p,i)=>`<button data-pvc="${i}" aria-pressed="${S.pvc===i}">${p.q} por ${mx(p.p)}</button>`).join("")}</div><div class="tip">Misma calidad PVC, sin chip. Ideales para repartir junto con tus tarjetas NFC.</div></div>`);
+  if(S.sel.pvc) b.push(`<div class="blk"><h3>Tarjetas sin NFC</h3><div class="seg">${PVC.map((p,i)=>`<button data-pvc="${i}" aria-pressed="${S.pvc===i}">${p.q} por ${mx(p.p)} · ${mx(p.p/p.q)} c/u</button>`).join("")}</div><div class="tip">Misma calidad PVC, sin chip. Ideales para repartir junto con tus tarjetas NFC.</div></div>`);
   if(S.sel.app) b.push(`<div class="blk"><h3>Aplicación</h3><div class="seg">${Object.entries(APP).map(([k,a])=>`<button data-app="${k}" aria-pressed="${S.app===k}">${a.n} · ${a.p?"desde "+mx(a.p):"a cotizar"}</button>`).join("")}</div><div class="tip">Se instala en iPhone y Android desde un link. Mira las demos: lanavaja-demo.pages.dev y lalumbre-demo.pages.dev</div></div>`);
   return b.length?b.join(""):`<div class="empty">Elige al menos un servicio arriba.</div>`;
 }
